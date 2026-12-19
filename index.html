@@ -8,27 +8,39 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000000'/%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23ffffff' stroke-width='3.5'/%3E%3Ccircle cx='32' cy='32' r='13.5' fill='none' stroke='%23ffffff' stroke-width='3.5'/%3E%3C/svg%3E" />
   <style>
     /* ==========================================================================
-       MONOCHROME DESIGN TOKENS (Edit these variables later to add colors)
+       THEME TOKENS - colours follow meaning:
+       accent = primary actions, success = done, repeat = repeating tasks,
+       warn = starred / due / partial, danger = overdue / missed / delete
        ========================================================================== */
     :root {
       color-scheme: dark;
-      --bg: #000000;
-      --surface: #0d0d0d;
-      --surface-hover: #1a1a1a;
-      --fg: #ffffff;
-      --fg-muted: #a3a3a3;
-      --fg-subtle: #737373;
-      --border: #2b2b2b;
-      --border-strong: #ffffff;
-      --accent: #ffffff;
-      --accent-fg: #000000;
-      --badge-bg: #ffffff;
-      --badge-fg: #000000;
-      --badge-outline-bg: #000000;
-      --badge-outline-fg: #ffffff;
-      --radius: 6px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --bg: #0b0c0e;
+      --surface: #131519;
+      --surface-2: #1b1e24;
+      --surface-hover: #20242c;
+      --fg: #eef1f6;
+      --fg-muted: #9aa4b5;
+      --fg-subtle: #6b7385;
+      --border: #262a33;
+      --border-strong: #3a404c;
+      --accent: #7c8cff;
+      --accent-soft: rgba(124, 140, 255, 0.16);
+      --success: #3ddc97;
+      --success-soft: rgba(61, 220, 151, 0.16);
+      --repeat: #b49cff;
+      --repeat-soft: rgba(180, 156, 255, 0.16);
+      --warn: #f5b84b;
+      --warn-soft: rgba(245, 184, 75, 0.16);
+      --danger: #ff7a7a;
+      --danger-soft: rgba(255, 122, 122, 0.14);
+      --on-accent: #0b0c0e;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --radius-pill: 999px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     * {
@@ -38,12 +50,17 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
     html, body {
       background: var(--bg);
       color: var(--fg);
       font-family: var(--font-sans);
       font-size: 15px;
-      line-height: 1.45;
+      line-height: 1.4;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
     }
@@ -63,47 +80,47 @@
       display: none !important;
     }
 
-    /* ==========================================================================
-       LAYOUT & STICKY HEADER
-       ========================================================================== */
+    /* HEADER ----------------------------------------------------------------- */
     .app-header {
       position: sticky;
       top: 0;
       z-index: 30;
       background: var(--bg);
-      border-bottom: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border);
+      padding-top: var(--safe-top);
     }
 
     .header-inner {
       max-width: 880px;
       margin: 0 auto;
-      padding: 14px 16px 0 16px;
+      padding: 12px 16px 0;
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
     }
 
     .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
     .brand-area {
       display: flex;
       align-items: baseline;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
     }
 
     .app-title {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
     }
 
     .today-date-label {
       font-size: 12px;
-      font-family: var(--font-mono);
       color: var(--fg-muted);
       white-space: nowrap;
     }
@@ -111,7 +128,7 @@
     .header-controls {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
@@ -119,82 +136,76 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      height: 32px;
-      padding: 0 10px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
       color: var(--fg-muted);
-      background: var(--bg);
-      transition: border-color 0.15s, color 0.15s;
-    }
-
-    .sync-pill:hover {
-      border-color: var(--border-strong);
-      color: var(--fg);
+      white-space: nowrap;
     }
 
     .sync-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--fg);
+      background: var(--success);
+      flex-shrink: 0;
     }
 
     .sync-dot.hollow {
       background: transparent;
-      border: 1.5px solid var(--fg);
+      border: 1.5px solid var(--warn);
     }
 
     .sync-dot.pulse {
-      animation: pulseDot 1s infinite;
+      background: var(--accent);
+      animation: pulseDot 1.2s ease-in-out infinite;
     }
 
     @keyframes pulseDot {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.2; }
+      50% { opacity: 0.3; }
     }
 
     .icon-btn {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--bg);
-      transition: background 0.12s, border-color 0.12s;
+      color: var(--fg);
+      flex-shrink: 0;
     }
 
     .icon-btn:hover {
-      border-color: var(--border-strong);
       background: var(--surface-hover);
     }
 
     .btn-primary-top {
-      height: 34px;
+      height: 36px;
       padding: 0 14px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      border-radius: var(--radius-pill);
       background: var(--accent);
-      color: var(--accent-fg);
-      border: 1px solid var(--accent);
-      border-radius: var(--radius);
+      color: var(--on-accent);
       font-size: 13px;
-      font-weight: 600;
-      transition: opacity 0.12s;
+      font-weight: 700;
+      flex-shrink: 0;
     }
 
     .btn-primary-top:hover {
-      opacity: 0.86;
+      filter: brightness(1.08);
     }
 
-    /* ==========================================================================
-       NAVIGATION TABS
-       ========================================================================== */
+    /* TABS ------------------------------------------------------------------- */
     .tabs-scroll {
       display: flex;
       align-items: center;
@@ -203,6 +214,7 @@
       scrollbar-width: none;
       -ms-overflow-style: none;
       padding-bottom: 10px;
+      -webkit-overflow-scrolling: touch;
     }
 
     .tabs-scroll::-webkit-scrollbar {
@@ -212,8 +224,7 @@
     .tab-btn {
       height: 34px;
       padding: 0 12px;
-      border-radius: var(--radius);
-      border: 1px solid transparent;
+      border-radius: var(--radius-pill);
       font-size: 13px;
       font-weight: 600;
       color: var(--fg-muted);
@@ -222,28 +233,31 @@
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
-      transition: all 0.12s;
     }
 
     .tab-btn:hover {
       color: var(--fg);
-      background: var(--surface-hover);
+      background: var(--surface);
     }
 
     .tab-btn.active {
-      background: var(--accent);
-      color: var(--accent-fg);
-      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
     .tab-count {
       font-size: 11px;
-      font-family: var(--font-mono);
-      padding: 1px 5px;
-      border-radius: 999px;
-      border: 1px solid currentColor;
-      opacity: 0.8;
-      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+      color: var(--fg-muted);
+      line-height: 1.4;
+    }
+
+    .tab-btn.active .tab-count {
+      background: var(--accent);
+      color: var(--on-accent);
     }
 
     .tab-divider {
@@ -254,13 +268,13 @@
       margin: 0 2px;
     }
 
-    /* ==========================================================================
-       MAIN CONTENT & TOOLBAR
-       ========================================================================== */
+    /* MAIN & TOOLBAR --------------------------------------------------------- */
     .main-container {
       max-width: 880px;
       margin: 0 auto;
-      padding: 16px 16px 96px 16px;
+      padding: 14px 16px calc(96px + var(--safe-bottom));
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
     }
 
     .toolbar {
@@ -269,7 +283,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .filter-pills {
@@ -280,47 +294,55 @@
     }
 
     .pill-btn {
-      height: 30px;
-      padding: 0 10px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
       border: 1px solid var(--border);
-      border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
       color: var(--fg-muted);
-      background: var(--bg);
-      transition: all 0.12s;
+      background: var(--surface);
     }
 
     .pill-btn:hover {
-      border-color: var(--border-strong);
       color: var(--fg);
     }
 
     .pill-btn.active {
-      background: var(--fg);
-      color: var(--bg);
-      border-color: var(--fg);
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
+    }
+
+    .pill-btn[data-filter="starred"].active {
+      background: var(--warn);
+      border-color: var(--warn);
+    }
+
+    .pill-btn[data-filter="repeating"].active {
+      background: var(--repeat);
+      border-color: var(--repeat);
     }
 
     .search-wrap {
       position: relative;
       flex: 1 1 200px;
-      max-width: 260px;
+      max-width: 280px;
     }
 
     .search-input {
       width: 100%;
-      height: 32px;
-      padding: 0 28px 0 10px;
+      height: 36px;
+      padding: 0 32px 0 12px;
+      border-radius: var(--radius-pill);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      font-size: 13px;
-      background: var(--bg);
+      background: var(--surface);
+      font-size: 16px; /* 16px stops iOS zooming in on focus */
       outline: none;
     }
 
     .search-input:focus {
-      border-color: var(--border-strong);
+      border-color: var(--accent);
     }
 
     .search-clear {
@@ -328,29 +350,26 @@
       right: 6px;
       top: 50%;
       transform: translateY(-50%);
-      font-size: 14px;
+      font-size: 18px;
+      line-height: 1;
       color: var(--fg-muted);
-      padding: 2px 4px;
+      padding: 6px;
     }
 
-    /* ==========================================================================
-       SECTIONS: GROUPS & LISTS
-       ========================================================================== */
+    /* SECTIONS --------------------------------------------------------------- */
     .view-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 14px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
       flex-wrap: wrap;
     }
 
     .view-title {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
     }
 
     .view-subtitle {
@@ -359,10 +378,10 @@
     }
 
     .group-section {
-      margin-bottom: 28px;
-      border: 1px solid var(--border-strong);
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      background: var(--bg);
+      background: var(--surface);
       overflow: hidden;
     }
 
@@ -372,8 +391,8 @@
       justify-content: space-between;
       gap: 10px;
       padding: 10px 14px;
-      background: var(--fg);
-      color: var(--bg);
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
     }
 
     .group-header-left {
@@ -384,10 +403,9 @@
     }
 
     .group-title {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
+      letter-spacing: 0.01em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -395,38 +413,53 @@
 
     .group-badge {
       font-size: 11px;
-      font-family: var(--font-mono);
-      padding: 1px 6px;
-      border: 1px solid rgba(0, 0, 0, 0.45);
-      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      padding: 1px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--bg);
+      color: var(--fg-muted);
     }
 
     .group-add-btn {
       font-size: 12px;
       font-weight: 600;
-      color: var(--bg);
-      border: 1px solid rgba(0, 0, 0, 0.55);
-      padding: 3px 8px;
-      border-radius: 4px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
       white-space: nowrap;
     }
 
-    .group-add-btn:hover {
-      background: var(--bg);
-      color: var(--fg);
-    }
-
     .group-body {
-      padding: 12px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
+    }
+
+    /* Repeating sections get their own colour */
+    .repeat-section {
+      border-color: rgba(180, 156, 255, 0.35);
+    }
+
+    .repeat-section .group-header {
+      background: var(--repeat-soft);
+    }
+
+    .repeat-section .group-title {
+      color: var(--repeat);
+    }
+
+    .repeat-section .group-add-btn {
+      color: var(--repeat);
+      background: var(--repeat-soft);
     }
 
     .list-block {
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: var(--radius-sm);
       background: var(--bg);
+      overflow: hidden;
     }
 
     .list-header {
@@ -436,21 +469,20 @@
       padding: 7px 12px;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      border-radius: var(--radius) var(--radius) 0 0;
     }
 
     .list-title {
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 11px;
+      font-weight: 600;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: var(--fg);
+      color: var(--fg-muted);
     }
 
     .list-count {
       font-size: 11px;
-      font-family: var(--font-mono);
-      color: var(--fg-muted);
+      font-variant-numeric: tabular-nums;
+      color: var(--fg-subtle);
     }
 
     .task-list {
@@ -458,22 +490,18 @@
       flex-direction: column;
     }
 
-    /* ==========================================================================
-       TASK ROW
-       ========================================================================== */
+    /* TASK ROW --------------------------------------------------------------- */
     .task-row {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
-      padding: 11px 12px;
+      gap: 12px;
+      padding: 12px;
       border-bottom: 1px solid var(--border);
       background: var(--bg);
-      transition: background 0.1s;
     }
 
     .task-row:last-child {
       border-bottom: none;
-      border-radius: 0 0 var(--radius) var(--radius);
     }
 
     .task-row:hover {
@@ -481,40 +509,42 @@
     }
 
     .check-btn {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       margin-top: 1px;
       flex-shrink: 0;
       border: 1.5px solid var(--border-strong);
-      border-radius: 4px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--bg);
-      transition: background 0.12s, color 0.12s;
-    }
-
-    .check-btn:hover {
-      background: var(--surface-hover);
-    }
-
-    .check-btn.checked {
-      background: var(--fg);
-      color: var(--bg);
-    }
-
-    /* Non-clickable repeat emblem replaces finishing checkbox on repeating tasks */
-    .repeat-glyph {
-      width: 22px;
-      height: 22px;
-      margin-top: 1px;
-      flex-shrink: 0;
-      border: 1px dashed var(--fg-muted);
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--fg);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--on-accent);
+      background: transparent;
+    }
+
+    .check-btn:hover {
+      border-color: var(--success);
+    }
+
+    .check-btn.checked {
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    /* Non-clickable repeat emblem on repeating tasks outside Today */
+    .repeat-glyph {
+      width: 24px;
+      height: 24px;
+      margin-top: 1px;
+      flex-shrink: 0;
+      border: 1.5px dashed var(--repeat);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--repeat);
       font-size: 12px;
       font-weight: 700;
       user-select: none;
@@ -524,6 +554,7 @@
       flex: 1;
       min-width: 0;
       cursor: pointer;
+      padding-top: 1px;
     }
 
     .task-title-line {
@@ -542,12 +573,12 @@
 
     .task-row.is-completed .task-name {
       text-decoration: line-through;
-      color: var(--fg-muted);
+      color: var(--fg-subtle);
       font-weight: 500;
     }
 
     .task-desc {
-      margin-top: 3px;
+      margin-top: 2px;
       font-size: 13px;
       color: var(--fg-muted);
       white-space: pre-wrap;
@@ -567,24 +598,34 @@
       align-items: center;
       gap: 4px;
       font-size: 11px;
-      font-family: var(--font-mono);
-      padding: 2px 6px;
-      border-radius: 4px;
-      border: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
       color: var(--fg-muted);
-      background: var(--bg);
     }
 
-    .meta-tag.solid {
-      background: var(--badge-bg);
-      color: var(--badge-fg);
-      border-color: var(--badge-bg);
+    .meta-tag.solid {            /* overdue */
+      background: var(--danger-soft);
+      color: var(--danger);
       font-weight: 700;
     }
 
-    .meta-tag.strong-outline {
-      border-color: var(--border-strong);
-      color: var(--fg);
+    .meta-tag.strong-outline {   /* due today, partial, scheduled */
+      background: var(--warn-soft);
+      color: var(--warn);
+      font-weight: 700;
+    }
+
+    .meta-tag.repeat {           /* repeat schedule */
+      background: var(--repeat-soft);
+      color: var(--repeat);
+      font-weight: 600;
+    }
+
+    .meta-tag.done {             /* completed / logged */
+      background: var(--success-soft);
+      color: var(--success);
       font-weight: 700;
     }
 
@@ -596,19 +637,18 @@
     }
 
     .slot-chip {
-      height: 28px;
-      padding: 0 9px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: var(--radius-pill);
       border: 1px solid var(--border-strong);
-      border-radius: 999px;
-      font-size: 11px;
-      font-family: var(--font-mono);
-      font-weight: 700;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      background: var(--bg);
+      gap: 6px;
+      background: var(--surface);
       color: var(--fg);
-      transition: all 0.12s;
     }
 
     .slot-chip:hover {
@@ -616,8 +656,9 @@
     }
 
     .slot-chip.done {
-      background: var(--fg);
-      color: var(--bg);
+      background: var(--success);
+      border-color: var(--success);
+      color: var(--on-accent);
     }
 
     .task-actions {
@@ -631,72 +672,63 @@
 
     .action-chip {
       height: 30px;
-      padding: 0 8px;
+      padding: 0 10px;
+      border-radius: var(--radius-pill);
       border: 1px solid var(--border);
-      border-radius: 4px;
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 4px;
       color: var(--fg-muted);
-      background: var(--bg);
+      background: var(--surface);
       white-space: nowrap;
-      transition: all 0.12s;
     }
 
     .action-chip:hover {
-      border-color: var(--border-strong);
       color: var(--fg);
     }
 
     .action-chip.active {
-      background: var(--fg);
-      color: var(--bg);
-      border-color: var(--fg);
-    }
-
-    .action-chip.done-chip {
-      border-color: var(--border-strong);
-      color: var(--fg);
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent);
     }
 
     .action-chip.done-chip.logged {
-      background: var(--fg);
-      color: var(--bg);
+      background: var(--success-soft);
+      border-color: transparent;
+      color: var(--success);
     }
 
     .star-btn {
-      width: 30px;
-      height: 30px;
-      border: 1px solid transparent;
-      border-radius: 4px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
+      font-size: 17px;
       color: var(--fg-subtle);
     }
 
     .star-btn:hover {
-      border-color: var(--border);
+      background: var(--surface-2);
       color: var(--fg);
     }
 
     .star-btn.starred {
-      color: var(--fg);
+      color: var(--warn);
     }
 
-    /* ==========================================================================
-       HABIT TRACKER CALENDAR VIEW
-       ========================================================================== */
+    /* HABIT TRACKER ---------------------------------------------------------- */
     .habit-controls-card {
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       background: var(--surface);
       padding: 14px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -711,21 +743,21 @@
 
     .habit-select {
       flex: 1 1 240px;
-      height: 40px;
+      height: 42px;
       padding: 0 12px;
       border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
+      border-radius: var(--radius-sm);
       background: var(--bg);
       color: var(--fg);
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 600;
       outline: none;
     }
 
     .habit-select optgroup,
     .habit-select option {
-      background: #0d0d0d;
-      color: #ffffff;
+      background: var(--surface);
+      color: var(--fg);
     }
 
     .habit-meta-line {
@@ -740,41 +772,44 @@
     .habit-stats-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
     .stat-card {
       border: 1px solid var(--border);
       border-radius: var(--radius);
       background: var(--surface);
-      padding: 12px 10px;
+      padding: 12px 8px;
       text-align: center;
     }
 
     .stat-val {
       font-size: 20px;
-      font-weight: 800;
-      font-family: var(--font-mono);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
       color: var(--fg);
       line-height: 1.2;
     }
 
+    .stat-card:nth-child(1) .stat-val { color: var(--success); }
+    .stat-card:nth-child(3) .stat-val { color: var(--warn); }
+
     .stat-label {
       margin-top: 3px;
       font-size: 10px;
-      font-weight: 700;
+      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--fg-muted);
     }
 
     .calendar-card {
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      background: var(--bg);
-      padding: 14px;
-      margin-bottom: 14px;
+      background: var(--surface);
+      padding: 12px;
+      margin-bottom: 12px;
     }
 
     .cal-header {
@@ -782,13 +817,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .cal-month-title {
       font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-weight: 700;
     }
 
     .cal-nav-group {
@@ -807,11 +841,9 @@
     .cal-weekday {
       text-align: center;
       font-size: 11px;
-      font-family: var(--font-mono);
-      font-weight: 700;
+      font-weight: 600;
       color: var(--fg-subtle);
-      text-transform: uppercase;
-      padding: 4px 0;
+      padding: 2px 0;
     }
 
     .cal-grid {
@@ -823,9 +855,9 @@
     .cal-cell {
       aspect-ratio: 1 / 1;
       min-height: 44px;
-      border-radius: var(--radius);
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--bg);
       color: var(--fg-muted);
       display: flex;
       flex-direction: column;
@@ -834,38 +866,36 @@
       gap: 2px;
       position: relative;
       overflow: hidden;
-      transition: transform 0.08s, border-color 0.12s;
     }
 
     .cal-cell:hover:not(.cal-empty) {
-      border-color: var(--fg);
+      border-color: var(--border-strong);
     }
 
     .cal-cell.cal-empty {
       background: transparent;
       border-color: transparent;
-      cursor: default;
     }
 
     .cal-cell .cal-day-num {
       font-size: 13px;
-      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
       font-weight: 600;
       z-index: 1;
     }
 
     .cal-cell .cal-sub {
       font-size: 9px;
-      font-family: var(--font-mono);
       font-weight: 700;
       line-height: 1;
       z-index: 1;
     }
 
+    /* Done = green block with dark text (today keeps this text colour) */
     .cal-cell.is-done {
-      background: var(--fg);
-      color: var(--bg);
-      border-color: var(--fg);
+      background: var(--success);
+      border-color: var(--success);
+      color: var(--on-accent);
     }
 
     .cal-cell.is-done .cal-day-num {
@@ -875,7 +905,7 @@
     .cal-cell.is-partial {
       background: var(--bg);
       color: var(--fg);
-      border: 1.5px solid var(--fg);
+      border: 1.5px solid var(--warn);
     }
 
     .cal-cell.is-partial::after {
@@ -885,19 +915,18 @@
       right: 0;
       bottom: 0;
       height: var(--fill-pct, 50%);
-      background: rgba(255, 255, 255, 0.22);
+      background: var(--warn-soft);
       z-index: 0;
     }
 
     .cal-cell.is-missed {
       background: var(--bg);
-      border: 1px dashed var(--fg-subtle);
-      color: var(--fg);
+      border: 1px dashed rgba(255, 122, 122, 0.6);
+      color: var(--fg-muted);
     }
 
     .cal-cell.is-upcoming {
       color: var(--fg);
-      border-color: var(--border);
     }
 
     .cal-cell.is-upcoming::after {
@@ -905,24 +934,13 @@
       width: 4px;
       height: 4px;
       border-radius: 50%;
-      background: var(--fg-muted);
+      background: var(--fg-subtle);
       margin-top: 1px;
     }
 
+    /* Today = accent ring only, so it never overrides the done/partial text colour */
     .cal-cell.is-today {
-      border: 2px solid var(--fg);
-      color: var(--fg);
-    }
-
-    /* Today + done: keep the white block and force black text (is-today sets white text otherwise) */
-    .cal-cell.is-done.is-today {
-      box-shadow: inset 0 0 0 2px var(--bg);
-      color: #000000;
-    }
-
-    .cal-cell.is-done.is-today .cal-day-num,
-    .cal-cell.is-done.is-today .cal-sub {
-      color: #000000;
+      border: 2px solid var(--accent);
     }
 
     .cal-cell.is-selected {
@@ -932,7 +950,7 @@
     }
 
     .cal-legend {
-      margin-top: 12px;
+      margin-top: 10px;
       padding-top: 10px;
       border-top: 1px solid var(--border);
       display: flex;
@@ -956,11 +974,11 @@
       display: inline-block;
     }
 
-    .legend-swatch.done { background: var(--fg); border-color: var(--fg); }
-    .legend-swatch.partial { border: 1.5px solid var(--fg); background: linear-gradient(to top, rgba(255,255,255,0.35) 50%, transparent 50%); }
-    .legend-swatch.missed { border: 1px dashed var(--fg-subtle); background: var(--bg); }
-    .legend-swatch.upcoming { position: relative; background: var(--surface); }
-    .legend-swatch.today { border: 2px solid var(--fg); background: var(--bg); }
+    .legend-swatch.done { background: var(--success); border-color: var(--success); }
+    .legend-swatch.partial { border: 1.5px solid var(--warn); background: linear-gradient(to top, var(--warn-soft) 50%, transparent 50%); }
+    .legend-swatch.missed { border: 1px dashed var(--danger); }
+    .legend-swatch.upcoming { background: var(--surface); }
+    .legend-swatch.today { border: 2px solid var(--accent); }
 
     .day-detail-card {
       border: 1px solid var(--border);
@@ -998,17 +1016,15 @@
       gap: 10px;
       padding: 8px 10px;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: var(--radius-sm);
       background: var(--bg);
       font-size: 13px;
     }
 
-    /* ==========================================================================
-       EMPTY STATE & ONBOARDING BANNER
-       ========================================================================== */
+    /* EMPTY STATE & SETUP BANNER -------------------------------------------- */
     .empty-state {
       text-align: center;
-      padding: 48px 20px;
+      padding: 40px 20px;
       border: 1px dashed var(--border-strong);
       border-radius: var(--radius);
       background: var(--surface);
@@ -1024,13 +1040,14 @@
       font-size: 13px;
       color: var(--fg-muted);
       max-width: 400px;
-      margin: 0 auto 16px auto;
+      margin: 0 auto 16px;
     }
 
     .setup-banner {
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       padding: 14px 16px;
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--warn);
       border-radius: var(--radius);
       background: var(--surface);
       display: flex;
@@ -1042,44 +1059,41 @@
 
     .setup-banner-text {
       font-size: 13px;
+      color: var(--fg-muted);
     }
 
     .setup-banner-text strong {
       display: block;
       font-size: 14px;
+      color: var(--fg);
       margin-bottom: 2px;
     }
 
-    /* ==========================================================================
-       FLOATING ADD BUTTON (MOBILE)
-       ========================================================================== */
+    /* FLOATING ADD BUTTON (phones) ------------------------------------------ */
     .fab {
       position: fixed;
-      right: 20px;
-      bottom: calc(20px + env(safe-area-inset-bottom));
+      right: max(16px, env(safe-area-inset-right, 0px));
+      bottom: calc(16px + var(--safe-bottom));
       z-index: 25;
-      width: 54px;
-      height: 54px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       background: var(--accent);
-      color: var(--accent-fg);
-      border: 2px solid var(--bg);
-      box-shadow: 0 4px 16px rgba(255, 255, 255, 0.16);
+      color: var(--on-accent);
       display: none;
       align-items: center;
       justify-content: center;
-      font-size: 26px;
+      font-size: 28px;
       font-weight: 400;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
     }
 
-    /* ==========================================================================
-       MODALS
-       ========================================================================== */
+    /* MODALS ----------------------------------------------------------------- */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 50;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.6);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1088,7 +1102,7 @@
 
     .modal-backdrop.modal-top {
       z-index: 60;
-      background: rgba(0, 0, 0, 0.85);
+      background: rgba(0, 0, 0, 0.7);
     }
 
     .modal-card {
@@ -1097,10 +1111,10 @@
       max-height: 90vh;
       max-height: 90dvh;
       overflow-y: auto;
-      background: var(--bg);
-      border: 1.5px solid var(--border-strong);
-      border-radius: var(--radius);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
     }
 
     .modal-header {
@@ -1111,13 +1125,13 @@
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      background: var(--bg);
+      background: var(--surface);
       z-index: 2;
     }
 
     .modal-title {
       font-size: 16px;
-      font-weight: 800;
+      font-weight: 700;
     }
 
     .modal-body {
@@ -1130,7 +1144,7 @@
     .form-group {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
 
     .form-group.is-disabled {
@@ -1145,23 +1159,21 @@
 
     .form-label {
       font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--fg);
+      font-weight: 600;
+      color: var(--fg-muted);
     }
 
     .form-hint {
       font-size: 11px;
-      color: var(--fg-muted);
+      color: var(--fg-subtle);
       line-height: 1.35;
     }
 
     .form-input, .form-textarea, .form-select {
       width: 100%;
-      padding: 9px 11px;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
       font-size: 16px;
       background: var(--bg);
       color: var(--fg);
@@ -1169,12 +1181,12 @@
     }
 
     .form-input:disabled {
+      opacity: 0.5;
       cursor: not-allowed;
-      border-color: var(--border);
     }
 
     .form-input:focus, .form-textarea:focus, .form-select:focus {
-      box-shadow: inset 0 0 0 1px var(--fg);
+      border-color: var(--accent);
     }
 
     .form-textarea {
@@ -1186,21 +1198,20 @@
     .quick-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 6px;
       margin-top: 2px;
     }
 
     .quick-chip {
-      font-size: 11px;
-      padding: 3px 8px;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
       border: 1px solid var(--border);
-      border-radius: 999px;
       color: var(--fg-muted);
-      background: var(--surface);
+      background: var(--surface-2);
     }
 
     .quick-chip:hover {
-      border-color: var(--border-strong);
       color: var(--fg);
     }
 
@@ -1215,19 +1226,24 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 9px 10px;
+      padding: 10px 12px;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      cursor: pointer;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
       font-size: 13px;
       font-weight: 600;
       user-select: none;
     }
 
+    .toggle-box:has(input:checked) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
     .toggle-box input {
-      width: 16px;
-      height: 16px;
-      accent-color: #ffffff;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
     }
 
     .repeat-summary-box {
@@ -1236,20 +1252,19 @@
       justify-content: space-between;
       gap: 10px;
       padding: 10px 12px;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      background: var(--surface);
+      border-radius: var(--radius-sm);
+      background: var(--repeat-soft);
       font-size: 13px;
     }
 
     .repeat-summary-text {
       font-family: var(--font-mono);
       font-size: 12px;
-      color: var(--fg);
+      color: var(--repeat);
       word-break: break-word;
     }
 
-    /* Repeat popup controls */
+    /* Repeat popup */
     .seg-tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -1258,23 +1273,18 @@
 
     .seg-btn {
       height: 36px;
+      border-radius: var(--radius-pill);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--surface);
+      background: var(--bg);
       color: var(--fg-muted);
       font-size: 13px;
-      font-weight: 700;
-    }
-
-    .seg-btn:hover {
-      border-color: var(--border-strong);
-      color: var(--fg);
+      font-weight: 600;
     }
 
     .seg-btn.active {
-      background: var(--fg);
-      color: var(--bg);
-      border-color: var(--fg);
+      background: var(--repeat);
+      border-color: var(--repeat);
+      color: var(--on-accent);
     }
 
     .weekday-grid {
@@ -1285,26 +1295,25 @@
 
     .day-pill {
       height: 40px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--surface);
+      background: var(--bg);
       color: var(--fg-muted);
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
 
     .day-pill:hover {
-      border-color: var(--border-strong);
       color: var(--fg);
     }
 
     .day-pill.active {
-      background: var(--fg);
-      color: var(--bg);
-      border-color: var(--fg);
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
     }
 
     .monthday-grid {
@@ -1315,7 +1324,7 @@
 
     .monthday-grid .day-pill {
       height: 38px;
-      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
     }
 
     .picker-add-row {
@@ -1340,13 +1349,11 @@
     .removable-chip {
       height: 30px;
       padding: 0 10px;
-      border: 1px solid var(--border-strong);
-      border-radius: 999px;
-      background: var(--fg);
-      color: var(--bg);
+      border-radius: var(--radius-pill);
+      background: var(--repeat-soft);
+      color: var(--repeat);
       font-size: 12px;
-      font-family: var(--font-mono);
-      font-weight: 700;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -1358,12 +1365,10 @@
     }
 
     .repeat-preview {
-      padding: 9px 11px;
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      background: var(--surface);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
       font-size: 12px;
-      font-family: var(--font-mono);
       color: var(--fg-muted);
     }
 
@@ -1386,32 +1391,34 @@
       margin-left: auto;
     }
 
+    /* BUTTONS ---------------------------------------------------------------- */
     .btn {
-      height: 38px;
-      padding: 0 14px;
-      border-radius: var(--radius);
-      font-size: 13px;
-      font-weight: 700;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border);
     }
 
     .btn-sm {
-      height: 30px;
-      padding: 0 10px;
-      font-size: 12px;
+      height: 32px;
+      padding: 0 12px;
+      font-size: 13px;
     }
 
     .btn-solid {
-      background: var(--fg);
-      color: var(--bg);
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
     }
 
     .btn-outline {
-      background: var(--bg);
+      background: var(--surface-2);
       color: var(--fg);
     }
 
@@ -1420,24 +1427,26 @@
     }
 
     .btn-danger {
-      background: var(--bg);
-      color: var(--fg);
-      border-style: dashed;
+      background: transparent;
+      color: var(--danger);
+      border-color: rgba(255, 122, 122, 0.45);
     }
 
     .btn-danger:hover {
-      background: var(--fg);
-      color: var(--bg);
-      border-style: solid;
+      background: var(--danger-soft);
     }
 
     .steps-list {
       padding-left: 18px;
       font-size: 13px;
-      color: var(--fg);
+      color: var(--fg-muted);
       display: flex;
       flex-direction: column;
       gap: 6px;
+    }
+
+    .steps-list strong {
+      color: var(--fg);
     }
 
     .code-preview {
@@ -1447,8 +1456,8 @@
       font-size: 11px;
       padding: 10px;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--surface);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
       resize: none;
       white-space: pre;
       overflow: auto;
@@ -1457,65 +1466,398 @@
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 24px;
+      bottom: calc(24px + var(--safe-bottom));
       transform: translateX(-50%);
       z-index: 80;
       background: var(--fg);
       color: var(--bg);
       padding: 9px 16px;
-      border-radius: 999px;
+      border-radius: var(--radius-pill);
       font-size: 13px;
       font-weight: 600;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.18s;
+      transition: opacity 0.15s;
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .toast.show {
       opacity: 1;
     }
 
-    /* ==========================================================================
-       RESPONSIVE BREAKPOINTS
-       ========================================================================== */
+    /* BOARDS: sections sit in one column on phones, two on wide screens -------- */
+    .board {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .board > .group-section {
+      margin-bottom: 0;
+    }
+
+    /* HABIT TRACKER: calendar beside the day detail on wide screens ---------- */
+    .habit-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .habit-main,
+    .habit-side {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .habit-main > *,
+    .habit-side > * {
+      margin: 0;
+    }
+
+    /* BOTTOM BAR (phones & tablets). Hidden by default; shown below 900px. --- */
+    .bottom-nav {
+      display: none;
+    }
+
+    .bnav-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--fg-subtle);
+    }
+
+    .bnav-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .bnav-btn.active {
+      color: var(--accent);
+    }
+
+    .bnav-btn .tab-count {
+      position: absolute;
+      top: 4px;
+      left: calc(50% + 9px);
+      font-size: 10px;
+      padding: 0 5px;
+    }
+
+    .bnav-btn.active .tab-count {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+
+    /* TABLET & PHONE: sticky top bar, group strip, bottom bar, centred + ----- */
+    @media (max-width: 899px) {
+      .header-inner {
+        max-width: none;
+        padding-top: 10px;
+      }
+
+      .top-bar {
+        margin-bottom: 8px;
+      }
+
+      #newTaskTopBtn {
+        display: none;
+      }
+
+      /* The primary views live in the bottom bar; the strip keeps dynamic groups */
+      .tabs-scroll .tab-btn:not([data-tab^="group:"]),
+      .tabs-scroll .tab-divider {
+        display: none;
+      }
+
+      .tabs-scroll:not(:has(.tab-btn[data-tab^="group:"])) {
+        display: none;
+      }
+
+      .main-container {
+        padding-top: 12px;
+      }
+
+      .toolbar {
+        margin-bottom: 12px;
+      }
+
+      .filter-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        width: 100%;
+        scrollbar-width: none;
+      }
+
+      .filter-pills::-webkit-scrollbar {
+        display: none;
+      }
+
+      .search-wrap {
+        flex: 1 1 100%;
+        max-width: none;
+      }
+
+      .bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 28;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) 84px repeat(2, minmax(0, 1fr));
+        height: calc(62px + var(--safe-bottom));
+        padding-bottom: var(--safe-bottom);
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+      }
+
+      .fab {
+        display: inline-flex;
+        z-index: 29;
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: calc(var(--safe-bottom) + 14px);
+      }
+    }
+
+    /* TABLETS IN PORTRAIT: two boards side by side, still bottom bar ---------- */
+    @media (min-width: 700px) and (max-width: 899px) {
+      .board {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+    }
+
+    /* WIDE SCREENS: fixed sidebar with the views, content beside it ---------- */
+    @media (min-width: 900px) {
+      body {
+        display: grid;
+        grid-template-columns: 248px minmax(0, 1fr);
+        align-items: start;
+      }
+
+      .app-header {
+        grid-column: 1;
+        grid-row: 1;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        border-bottom: none;
+        border-right: 1px solid var(--border);
+        padding-top: var(--safe-top);
+      }
+
+      .header-inner {
+        height: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 22px 16px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+
+      .top-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        margin-bottom: 0;
+      }
+
+      .brand-area {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+      }
+
+      .app-title {
+        font-size: 22px;
+      }
+
+      .header-controls {
+        flex-wrap: wrap;
+      }
+
+      #newTaskTopBtn {
+        order: -1;
+        width: 100%;
+        height: 40px;
+        justify-content: center;
+      }
+
+      #syncStatusBtn {
+        flex: 1;
+        justify-content: center;
+        min-width: 0;
+      }
+
+      .tabs-scroll {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+        flex: 1;
+        min-height: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        padding-bottom: 0;
+      }
+
+      .tabs-scroll::before {
+        content: "Views";
+        padding: 0 12px 6px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--fg-subtle);
+      }
+
+      .tab-btn {
+        width: 100%;
+        height: 38px;
+        padding: 0 12px;
+        justify-content: space-between;
+        border-radius: var(--radius-sm);
+        font-size: 14px;
+      }
+
+      .tab-divider {
+        width: auto;
+        height: 1px;
+        margin: 10px 6px;
+      }
+
+      .main-container {
+        grid-column: 2;
+        grid-row: 1;
+        width: 100%;
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 28px 40px 60px;
+      }
+
+      .toolbar {
+        margin-bottom: 20px;
+      }
+
+      .search-wrap {
+        flex: 0 1 300px;
+        max-width: 300px;
+        margin-left: auto;
+      }
+
+      .view-title {
+        font-size: 22px;
+      }
+
+      .board {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .task-row {
+        padding: 14px 16px;
+      }
+
+      .habit-layout {
+        grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+        gap: 20px;
+      }
+
+      .habit-side {
+        position: sticky;
+        top: 24px;
+      }
+    }
+
+    /* PHONES ----------------------------------------------------------------- */
     @media (max-width: 640px) {
       .btn-primary-top .btn-label {
         display: none;
       }
+
       .btn-primary-top {
-        padding: 0 10px;
+        padding: 0 12px;
       }
+
       .fab {
         display: inline-flex;
       }
+
       .form-row {
         grid-template-columns: 1fr;
       }
+
+      /* Bigger touch targets */
+      .tab-btn { height: 38px; }
+      .pill-btn { height: 34px; }
+      .icon-btn { width: 38px; height: 38px; }
+      .sync-pill { height: 38px; }
+      .btn-primary-top { height: 38px; }
+      .check-btn, .repeat-glyph { width: 28px; height: 28px; }
+      .action-chip { height: 34px; }
+      .star-btn { width: 40px; height: 40px; }
+      .slot-chip { height: 36px; }
+      .cal-cell { min-height: 40px; }
+
       .task-row {
-        padding: 11px 10px;
+        padding: 12px 10px;
+        gap: 10px;
       }
-      .search-wrap {
-        max-width: none;
-        flex: 1 1 100%;
-      }
+
       .habit-stats-grid {
         grid-template-columns: repeat(2, 1fr);
       }
+
       .cal-grid, .cal-weekdays {
         gap: 4px;
       }
-      .cal-cell {
-        min-height: 38px;
-      }
+
       .weekday-grid {
         gap: 4px;
       }
+
       .day-pill {
         font-size: 11px;
       }
+
+      /* Modals slide up from the bottom, like iOS sheets */
+      .modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+
+      .modal-card {
+        max-width: none;
+        max-height: 92vh;
+        max-height: 92dvh;
+        border-radius: 16px 16px 0 0;
+      }
+
+      .modal-footer {
+        padding-bottom: calc(12px + var(--safe-bottom));
+      }
     }
-  </style>
+
+    @media (max-width: 420px) {
+      .today-date-label {
+        display: none;
+      }
+    }
+    </style>
 </head>
 <body>
 
@@ -1583,6 +1925,31 @@
     <!-- Dynamic View Container -->
     <div id="viewContainer"></div>
   </main>
+
+  <!-- Bottom bar (phones & tablets). Counts and active state are mirrored from the tabs in renderTabs(). -->
+  <nav id="bottomNav" class="bottom-nav" aria-label="Main views">
+    <button class="bnav-btn" data-tab="today">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+      <span>Today</span>
+      <span class="tab-count">0</span>
+    </button>
+    <button class="bnav-btn" data-tab="all">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><circle cx="3.5" cy="6" r="1"></circle><circle cx="3.5" cy="12" r="1"></circle><circle cx="3.5" cy="18" r="1"></circle></svg>
+      <span>All</span>
+      <span class="tab-count">0</span>
+    </button>
+    <span class="bnav-gap" aria-hidden="true"></span>
+    <button class="bnav-btn" data-tab="habits">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+      <span>Habits</span>
+      <span class="tab-count">0</span>
+    </button>
+    <button class="bnav-btn" data-tab="finished">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="9 12 11 14 15 10"></polyline></svg>
+      <span>Finished</span>
+      <span class="tab-count">0</span>
+    </button>
+  </nav>
 
   <!-- Mobile Floating Action Button -->
   <button id="fabNewTask" class="fab" aria-label="New Task">+</button>
@@ -3246,6 +3613,15 @@ function syncTasksToCalendar(optionalTasks) {
       `;
 
       nav.innerHTML = html;
+
+      // Mirror counts and the active view into the bottom bar (phones & tablets)
+      document.querySelectorAll('#bottomNav [data-tab]').forEach(btn => {
+        const id = btn.dataset.tab;
+        const src = nav.querySelector(`[data-tab="${id}"] .tab-count`);
+        const dst = btn.querySelector('.tab-count');
+        if (src && dst) dst.textContent = src.textContent;
+        btn.classList.toggle('active', state.activeTab === id);
+      });
       nav.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
       });
@@ -3264,7 +3640,7 @@ function syncTasksToCalendar(optionalTasks) {
       const badges = [];
       if (repeating) {
         const rule = parseRepeatRule(task);
-        badges.push(`<span class="meta-tag strong-outline">&#8635; ${escapeHtml(formatRepeatSummary(task.repeat_type, rule))}</span>`);
+        badges.push(`<span class="meta-tag repeat">&#8635; ${escapeHtml(formatRepeatSummary(task.repeat_type, rule))}</span>`);
         if (task.end_time && String(task.repeat_type).toLowerCase() !== 'daily') {
           badges.push(`<span class="meta-tag">${escapeHtml(task.end_time)}</span>`);
         }
@@ -3369,9 +3745,9 @@ function syncTasksToCalendar(optionalTasks) {
     }
 
     // Generic titled section used by the Today view
-    function renderSectionBlock(title, count, innerHtml) {
+    function renderSectionBlock(title, count, innerHtml, extraClass = '') {
       return `
-        <section class="group-section">
+        <section class="group-section ${extraClass}">
           <div class="group-header">
             <div class="group-header-left">
               <h2 class="group-title">${title}</h2>
@@ -3385,7 +3761,7 @@ function syncTasksToCalendar(optionalTasks) {
     // Separate "Repeating" group used in All view and in each group tab
     function renderRepeatingSection(tasks, groupKey) {
       return `
-        <section class="group-section">
+        <section class="group-section repeat-section">
           <div class="group-header">
             <div class="group-header-left">
               <h2 class="group-title">&#8635; Repeating</h2>
@@ -3574,7 +3950,7 @@ function syncTasksToCalendar(optionalTasks) {
       const metaParts = [];
       if (selected.active) {
         const rule = parseRepeatRule(selected.task);
-        metaParts.push(`<span class="meta-tag strong-outline">&#8635; ${escapeHtml(formatRepeatSummary(selected.task.repeat_type, rule))}</span>`);
+        metaParts.push(`<span class="meta-tag repeat">&#8635; ${escapeHtml(formatRepeatSummary(selected.task.repeat_type, rule))}</span>`);
       } else {
         metaParts.push(`<span class="meta-tag solid">DELETED</span>`);
         metaParts.push(`<span>Showing saved completion history</span>`);
@@ -3646,7 +4022,7 @@ function syncTasksToCalendar(optionalTasks) {
         const st = getRepeatDayStatus(selected.task, selDate);
         const slots = getDailySlots(selected.task);
 
-        if (st.status === 'done') statusBadge = `<span class="meta-tag solid">COMPLETED</span>`;
+        if (st.status === 'done') statusBadge = `<span class="meta-tag done">COMPLETED</span>`;
         else if (st.status === 'partial') statusBadge = `<span class="meta-tag strong-outline">PARTIAL (${st.done}/${st.total})</span>`;
         else if (sched) statusBadge = `<span class="meta-tag strong-outline">${selDate < todayStr ? 'MISSED' : 'SCHEDULED'}</span>`;
         else statusBadge = `<span class="meta-tag">NOT SCHEDULED</span>`;
@@ -3692,7 +4068,7 @@ function syncTasksToCalendar(optionalTasks) {
         }
       } else {
         statusBadge = selLogs.length > 0
-          ? `<span class="meta-tag solid">${selLogs.length} LOG${selLogs.length === 1 ? '' : 'S'}</span>`
+          ? `<span class="meta-tag done">${selLogs.length} LOG${selLogs.length === 1 ? '' : 'S'}</span>`
           : `<span class="meta-tag">NO LOGS</span>`;
         if (selLogs.length === 0) {
           detailBodyHtml = `<span class="view-subtitle">No completion recorded on this day.</span>`;
@@ -3722,6 +4098,8 @@ function syncTasksToCalendar(optionalTasks) {
           ${!selected.active ? `<button type="button" class="btn btn-danger btn-sm" id="clearHabitHistoryBtn">Delete History</button>` : ''}
         </div>
 
+        <div class="habit-layout">
+        <div class="habit-main">
         <div class="habit-controls-card">
           <div class="habit-select-row">
             <select id="habitTaskSelect" class="habit-select" aria-label="Select repeating task">
@@ -3772,12 +4150,17 @@ function syncTasksToCalendar(optionalTasks) {
           </div>
         </div>
 
+        </div>
+
+        <aside class="habit-side">
         <div class="day-detail-card">
           <div class="day-detail-header">
             <span class="day-detail-title">${escapeHtml(formatLongDate(selDate))}</span>
             ${statusBadge}
           </div>
           ${detailBodyHtml}
+        </div>
+        </aside>
         </div>
       `;
 
@@ -3857,7 +4240,7 @@ function syncTasksToCalendar(optionalTasks) {
         const todayOneOff = todayTasks.filter(t => !isRepeating(t));
         const todayRowsHtml = list => list.map(t => renderTaskRow(t, { showContext: true, inTodayView: true })).join('');
         const todayBody = todayRepeating.length > 0
-          ? renderSectionBlock('&#8635; Repeating', todayRepeating.length, `<div class="list-block"><div class="task-list">${todayRowsHtml(todayRepeating)}</div></div>`)
+          ? renderSectionBlock('&#8635; Repeating', todayRepeating.length, `<div class="list-block"><div class="task-list">${todayRowsHtml(todayRepeating)}</div></div>`, 'repeat-section')
             + (todayOneOff.length > 0
               ? renderSectionBlock('Tasks', todayOneOff.length, `<div class="list-block"><div class="task-list">${todayRowsHtml(todayOneOff)}</div></div>`)
               : '')
@@ -3882,7 +4265,7 @@ function syncTasksToCalendar(optionalTasks) {
             </div>
             <span class="list-count">${todayTasks.length} task${todayTasks.length === 1 ? '' : 's'}</span>
           </div>
-          ${todayBody}
+          <div class="board">${todayBody}</div>
         `;
         return;
       }
@@ -3917,7 +4300,7 @@ function syncTasksToCalendar(optionalTasks) {
         });
 
         const repeatingHtml = repeatingAll.length > 0 ? renderRepeatingSection(repeatingAll, '') : '';
-        container.innerHTML = repeatingHtml + groupNames.map(grpName => {
+        container.innerHTML = `<div class="board">${repeatingHtml}${groupNames.map(grpName => {
           const grpTasks = groupsMap.get(grpName);
           const prefillGroup = grpName === 'General' ? '' : grpName;
           return `
@@ -3934,7 +4317,7 @@ function syncTasksToCalendar(optionalTasks) {
               </div>
             </section>
           `;
-        }).join('');
+        }).join('')}</div>`;
         return;
       }
 
@@ -3967,7 +4350,7 @@ function syncTasksToCalendar(optionalTasks) {
             </div>
             <button class="btn btn-outline" data-add-group="${escapeHtml(grpName)}">+ Add to ${escapeHtml(grpName)}</button>
           </div>
-          <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="board">
             ${grpRepeating.length > 0 ? renderRepeatingSection(grpRepeating, grpName) : ''}
             ${renderGroupedLists(grpOneOff)}
           </div>
@@ -4562,6 +4945,10 @@ function syncTasksToCalendar(optionalTasks) {
        ======================================================================== */
     $('newTaskTopBtn').addEventListener('click', () => openTaskModal());
     $('fabNewTask').addEventListener('click', () => openTaskModal());
+    $('bottomNav').addEventListener('click', e => {
+      const btn = e.target.closest('[data-tab]');
+      if (btn) setActiveTab(btn.dataset.tab);
+    });
     $('settingsBtn').addEventListener('click', openSettingsModal);
     $('syncStatusBtn').addEventListener('click', openSettingsModal);
     $('openSetupBannerBtn').addEventListener('click', openSettingsModal);
