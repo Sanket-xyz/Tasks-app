@@ -344,6 +344,7 @@
       margin-bottom: 14px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
     }
 
     .view-title {
@@ -502,6 +503,23 @@
       color: var(--bg);
     }
 
+    /* Non-clickable repeat emblem replaces finishing checkbox on repeating tasks */
+    .repeat-glyph {
+      width: 22px;
+      height: 22px;
+      margin-top: 1px;
+      flex-shrink: 0;
+      border: 1px dashed var(--fg-muted);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--fg);
+      font-size: 12px;
+      font-weight: 700;
+      user-select: none;
+    }
+
     .task-main {
       flex: 1;
       min-width: 0;
@@ -570,11 +588,45 @@
       font-weight: 700;
     }
 
+    .repeat-slots-row {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .slot-chip {
+      height: 28px;
+      padding: 0 9px;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg);
+      color: var(--fg);
+      transition: all 0.12s;
+    }
+
+    .slot-chip:hover {
+      background: var(--surface-hover);
+    }
+
+    .slot-chip.done {
+      background: var(--fg);
+      color: var(--bg);
+    }
+
     .task-actions {
       display: flex;
       align-items: center;
       gap: 4px;
       flex-shrink: 0;
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
     .action-chip {
@@ -605,6 +657,16 @@
       border-color: var(--fg);
     }
 
+    .action-chip.done-chip {
+      border-color: var(--border-strong);
+      color: var(--fg);
+    }
+
+    .action-chip.done-chip.logged {
+      background: var(--fg);
+      color: var(--bg);
+    }
+
     .star-btn {
       width: 30px;
       height: 30px;
@@ -624,6 +686,314 @@
 
     .star-btn.starred {
       color: var(--fg);
+    }
+
+    /* ==========================================================================
+       HABIT TRACKER CALENDAR VIEW
+       ========================================================================== */
+    .habit-controls-card {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .habit-select-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .habit-select {
+      flex: 1 1 240px;
+      height: 40px;
+      padding: 0 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 15px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .habit-select optgroup,
+    .habit-select option {
+      background: #0d0d0d;
+      color: #ffffff;
+    }
+
+    .habit-meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--fg-muted);
+    }
+
+    .habit-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 20px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      color: var(--fg);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      margin-top: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--fg-muted);
+    }
+
+    .calendar-card {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--bg);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .cal-month-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .cal-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .cal-weekday {
+      text-align: center;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--fg-subtle);
+      text-transform: uppercase;
+      padding: 4px 0;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .cal-cell {
+      aspect-ratio: 1 / 1;
+      min-height: 44px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.08s, border-color 0.12s;
+    }
+
+    .cal-cell:hover:not(.cal-empty) {
+      border-color: var(--fg);
+    }
+
+    .cal-cell.cal-empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+    }
+
+    .cal-cell .cal-day-num {
+      font-size: 13px;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      z-index: 1;
+    }
+
+    .cal-cell .cal-sub {
+      font-size: 9px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      line-height: 1;
+      z-index: 1;
+    }
+
+    .cal-cell.is-done {
+      background: var(--fg);
+      color: var(--bg);
+      border-color: var(--fg);
+    }
+
+    .cal-cell.is-done .cal-day-num {
+      font-weight: 800;
+    }
+
+    .cal-cell.is-partial {
+      background: var(--bg);
+      color: var(--fg);
+      border: 1.5px solid var(--fg);
+    }
+
+    .cal-cell.is-partial::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: var(--fill-pct, 50%);
+      background: rgba(255, 255, 255, 0.22);
+      z-index: 0;
+    }
+
+    .cal-cell.is-missed {
+      background: var(--bg);
+      border: 1px dashed var(--fg-subtle);
+      color: var(--fg);
+    }
+
+    .cal-cell.is-upcoming {
+      color: var(--fg);
+      border-color: var(--border);
+    }
+
+    .cal-cell.is-upcoming::after {
+      content: '';
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--fg-muted);
+      margin-top: 1px;
+    }
+
+    .cal-cell.is-today {
+      border: 2px solid var(--fg);
+      color: var(--fg);
+    }
+
+    .cal-cell.is-done.is-today {
+      box-shadow: inset 0 0 0 2px var(--bg);
+    }
+
+    .cal-cell.is-selected {
+      outline: 2px solid var(--fg);
+      outline-offset: 2px;
+      z-index: 2;
+    }
+
+    .cal-legend {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--fg-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      display: inline-block;
+    }
+
+    .legend-swatch.done { background: var(--fg); border-color: var(--fg); }
+    .legend-swatch.partial { border: 1.5px solid var(--fg); background: linear-gradient(to top, rgba(255,255,255,0.35) 50%, transparent 50%); }
+    .legend-swatch.missed { border: 1px dashed var(--fg-subtle); background: var(--bg); }
+    .legend-swatch.upcoming { position: relative; background: var(--surface); }
+    .legend-swatch.today { border: 2px solid var(--fg); background: var(--bg); }
+
+    .day-detail-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .day-detail-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .day-detail-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .day-log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .day-log-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+      font-size: 13px;
     }
 
     /* ==========================================================================
@@ -709,15 +1079,21 @@
       padding: 16px;
     }
 
+    .modal-backdrop.modal-top {
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.85);
+    }
+
     .modal-card {
       width: 100%;
       max-width: 500px;
       max-height: 90vh;
+      max-height: 90dvh;
       overflow-y: auto;
       background: var(--bg);
       border: 1.5px solid var(--border-strong);
       border-radius: var(--radius);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
 
     .modal-header {
@@ -750,6 +1126,10 @@
       gap: 5px;
     }
 
+    .form-group.is-disabled {
+      opacity: 0.45;
+    }
+
     .form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -764,17 +1144,29 @@
       color: var(--fg);
     }
 
-    .form-input, .form-textarea {
+    .form-hint {
+      font-size: 11px;
+      color: var(--fg-muted);
+      line-height: 1.35;
+    }
+
+    .form-input, .form-textarea, .form-select {
       width: 100%;
       padding: 9px 11px;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius);
-      font-size: 16px; /* Prevents iOS auto-zoom */
+      font-size: 16px;
       background: var(--bg);
+      color: var(--fg);
       outline: none;
     }
 
-    .form-input:focus, .form-textarea:focus {
+    .form-input:disabled {
+      cursor: not-allowed;
+      border-color: var(--border);
+    }
+
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
       box-shadow: inset 0 0 0 1px var(--fg);
     }
 
@@ -807,16 +1199,16 @@
 
     .toggle-row {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .toggle-box {
-      flex: 1 1 140px;
+      flex: 1 1 120px;
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 9px 12px;
+      padding: 9px 10px;
       border: 1px solid var(--border);
       border-radius: var(--radius);
       cursor: pointer;
@@ -829,6 +1221,143 @@
       width: 16px;
       height: 16px;
       accent-color: #ffffff;
+    }
+
+    .repeat-summary-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--surface);
+      font-size: 13px;
+    }
+
+    .repeat-summary-text {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--fg);
+      word-break: break-word;
+    }
+
+    /* Repeat popup controls */
+    .seg-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .seg-btn {
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--fg-muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .seg-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--fg);
+    }
+
+    .seg-btn.active {
+      background: var(--fg);
+      color: var(--bg);
+      border-color: var(--fg);
+    }
+
+    .weekday-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .day-pill {
+      height: 40px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--fg-muted);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .day-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--fg);
+    }
+
+    .day-pill.active {
+      background: var(--fg);
+      color: var(--bg);
+      border-color: var(--fg);
+    }
+
+    .monthday-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .monthday-grid .day-pill {
+      height: 38px;
+      font-family: var(--font-mono);
+    }
+
+    .picker-add-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .picker-add-row .form-input,
+    .picker-add-row .form-select {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .selected-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 28px;
+    }
+
+    .removable-chip {
+      height: 30px;
+      padding: 0 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      background: var(--fg);
+      color: var(--bg);
+      font-size: 12px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .removable-chip span:last-child {
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .repeat-preview {
+      padding: 9px 11px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      font-size: 12px;
+      font-family: var(--font-mono);
+      color: var(--fg-muted);
     }
 
     .modal-footer {
@@ -861,6 +1390,12 @@
       justify-content: center;
       gap: 6px;
       border: 1px solid var(--border-strong);
+    }
+
+    .btn-sm {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
     }
 
     .btn-solid {
@@ -917,7 +1452,7 @@
       left: 50%;
       bottom: 24px;
       transform: translateX(-50%);
-      z-index: 70;
+      z-index: 80;
       background: var(--fg);
       color: var(--bg);
       padding: 9px 16px;
@@ -956,6 +1491,21 @@
       .search-wrap {
         max-width: none;
         flex: 1 1 100%;
+      }
+      .habit-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .cal-grid, .cal-weekdays {
+        gap: 4px;
+      }
+      .cal-cell {
+        min-height: 38px;
+      }
+      .weekday-grid {
+        gap: 4px;
+      }
+      .day-pill {
+        font-size: 11px;
       }
     }
   </style>
@@ -1010,11 +1560,12 @@
     </div>
 
     <!-- Filter & Search Bar -->
-    <div class="toolbar">
+    <div id="toolbarBar" class="toolbar">
       <div class="filter-pills">
         <button class="pill-btn active" data-filter="all">All</button>
         <button class="pill-btn" data-filter="starred">&#9733; Starred</button>
         <button class="pill-btn" data-filter="dated">Has Due Date</button>
+        <button class="pill-btn" data-filter="repeating">&#8635; Repeating</button>
       </div>
       <div class="search-wrap">
         <input type="text" id="searchInput" class="search-input" placeholder="Search tasks..." aria-label="Search tasks" />
@@ -1069,19 +1620,19 @@
           </div>
 
           <div class="form-row">
-            <div class="form-group">
-              <label class="form-label" for="fieldEndDate">End Date</label>
+            <div class="form-group" id="endDateGroup">
+              <label class="form-label" for="fieldEndDate">End Date <span id="endDateHint" class="form-hint"></span></label>
               <input type="date" id="fieldEndDate" class="form-input" />
             </div>
 
-            <div class="form-group">
-              <label class="form-label" for="fieldEndTime">End Time</label>
+            <div class="form-group" id="endTimeGroup">
+              <label class="form-label" for="fieldEndTime">End Time <span id="endTimeHint" class="form-hint"></span></label>
               <input type="time" id="fieldEndTime" class="form-input" />
             </div>
           </div>
 
           <div class="toggle-row">
-            <label class="toggle-box">
+            <label class="toggle-box" id="todayToggleBox">
               <input type="checkbox" id="fieldToday" />
               <span>Pin to Today</span>
             </label>
@@ -1089,6 +1640,15 @@
               <input type="checkbox" id="fieldStarred" />
               <span>&#9733; Starred</span>
             </label>
+            <label class="toggle-box">
+              <input type="checkbox" id="fieldRepeat" />
+              <span>&#8635; Repeat</span>
+            </label>
+          </div>
+
+          <div id="repeatSummaryBox" class="repeat-summary-box" hidden>
+            <span id="repeatSummaryText" class="repeat-summary-text"></span>
+            <button type="button" id="editRepeatBtn" class="btn btn-outline btn-sm">Edit</button>
           </div>
         </div>
 
@@ -1104,7 +1664,86 @@
   </div>
 
   <!-- ========================================================================
-       MODAL 2: GOOGLE SHEETS SETUP & SETTINGS
+       MODAL 2: REPEAT SETTINGS POPUP (Opened when "Repeat" is ticked)
+       ======================================================================== -->
+  <div id="repeatModal" class="modal-backdrop modal-top" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="repeatModalTitle">
+      <div class="modal-header">
+        <h2 id="repeatModalTitle" class="modal-title">Repeat Schedule</h2>
+        <button type="button" id="closeRepeatModalBtn" class="icon-btn" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <span class="form-label">Frequency</span>
+          <div class="seg-tabs" id="repeatFreqTabs">
+            <button type="button" class="seg-btn active" data-freq="daily">Daily</button>
+            <button type="button" class="seg-btn" data-freq="weekly">Weekly</button>
+            <button type="button" class="seg-btn" data-freq="monthly">Monthly</button>
+            <button type="button" class="seg-btn" data-freq="yearly">Yearly</button>
+          </div>
+        </div>
+
+        <!-- DAILY PANEL -->
+        <div id="repeatPanelDaily" class="form-group" style="gap:10px;">
+          <label class="form-label" for="repeatDailyTimeInput">Times of day (multiple allowed)</label>
+          <div class="picker-add-row">
+            <input type="time" id="repeatDailyTimeInput" class="form-input" value="09:00" />
+            <button type="button" id="addDailyTimeBtn" class="btn btn-outline">+ Add</button>
+          </div>
+          <div id="repeatDailyTimesList" class="selected-chip-list"></div>
+          <div class="form-hint">Leave empty for once per day at any time.</div>
+        </div>
+
+        <!-- WEEKLY PANEL -->
+        <div id="repeatPanelWeekly" class="form-group" style="gap:10px;" hidden>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <span class="form-label">Days of the week</span>
+            <div class="quick-chips">
+              <button type="button" class="quick-chip" id="weeklyPresetWeekdays">Weekdays</button>
+              <button type="button" class="quick-chip" id="weeklyPresetWeekends">Weekends</button>
+              <button type="button" class="quick-chip" id="weeklyPresetAll">Every day</button>
+            </div>
+          </div>
+          <div class="weekday-grid" id="repeatWeeklyGrid"></div>
+          <div class="form-hint">Select one or more days.</div>
+        </div>
+
+        <!-- MONTHLY PANEL -->
+        <div id="repeatPanelMonthly" class="form-group" style="gap:10px;" hidden>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <span class="form-label">Days of the month</span>
+            <button type="button" class="quick-chip" id="monthlyClearBtn">Clear</button>
+          </div>
+          <div class="monthday-grid" id="repeatMonthlyGrid"></div>
+          <div class="form-hint">In February, days 29–31 move to the last day of the month (Feb 28, or Feb 29 in leap years). Day 31 moves to the 30th in 30-day months.</div>
+        </div>
+
+        <!-- YEARLY PANEL -->
+        <div id="repeatPanelYearly" class="form-group" style="gap:10px;" hidden>
+          <span class="form-label">Dates of the year (multiple allowed)</span>
+          <div class="picker-add-row">
+            <select id="repeatYearlyMonth" class="form-select" aria-label="Month"></select>
+            <select id="repeatYearlyDay" class="form-select" aria-label="Day" style="max-width:92px;"></select>
+            <button type="button" id="addYearlyDateBtn" class="btn btn-outline">+ Add</button>
+          </div>
+          <div id="repeatYearlyDatesList" class="selected-chip-list"></div>
+          <div class="form-hint">Feb 29 automatically moves to Feb 28 in non-leap years.</div>
+        </div>
+
+        <div id="repeatLivePreview" class="repeat-preview"></div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-footer-right">
+          <button type="button" id="cancelRepeatModalBtn" class="btn btn-outline">Cancel</button>
+          <button type="button" id="saveRepeatModalBtn" class="btn btn-solid">Save Repeat</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 3: GOOGLE SHEETS SETUP & SETTINGS
        ======================================================================== -->
   <div id="settingsModal" class="modal-backdrop" hidden>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
@@ -1114,10 +1753,10 @@
       </div>
       <div class="modal-body">
         <ol class="steps-list">
-          <li>Create a brand-new blank <strong>Google Sheet</strong>.</li>
-          <li>Open <strong>Extensions &rarr; Apps Script</strong>, delete any existing code, paste the script below, and click <strong>Save</strong>.</li>
-          <li>Click <strong>Deploy &rarr; New deployment</strong>, choose type <strong>Web app</strong>, set <em>Execute as</em> = <strong>Me</strong> and <em>Who has access</em> = <strong>Anyone</strong>, then click <strong>Deploy</strong>.</li>
-          <li>Copy the <strong>Web App URL</strong> and paste it below. The sheet headers will be created automatically.</li>
+          <li>Open your connected <strong>Google Sheet</strong> (or create a brand-new blank one).</li>
+          <li>Open <strong>Extensions &rarr; Apps Script</strong>, replace the code with the script below (includes RepeatLogs + Calendar sync), and click <strong>Save</strong>.</li>
+          <li>Click <strong>Deploy &rarr; Manage deployments &rarr; Edit &rarr; Version: New version &rarr; Deploy</strong> (or <strong>New deployment &rarr; Web app</strong>, Execute as: <strong>Me</strong>, Access: <strong>Anyone</strong>).</li>
+          <li>Existing rows stay intact: <code>repeat_type</code>, <code>repeat_rule</code>, and the <strong>RepeatLogs</strong> tab are added automatically.</li>
         </ol>
 
         <div class="form-group">
@@ -1153,7 +1792,7 @@
 
   <script>
     /* ========================================================================
-       EMBEDDED GOOGLE APPS SCRIPT (For one-click copy in setup modal)
+       EMBEDDED GOOGLE APPS SCRIPT (Tasks + RepeatLogs + Calendar Sync)
        ======================================================================== */
     const GOOGLE_APPS_SCRIPT_CODE = `const SHEET_NAME = 'Tasks';
 const HEADERS = [
@@ -1167,7 +1806,21 @@ const HEADERS = [
   'group_name',
   'starred',
   'completed',
-  'today'
+  'today',
+  'repeat_type',
+  'repeat_rule'
+];
+
+const REPEAT_LOGS_SHEET_NAME = 'RepeatLogs';
+const REPEAT_LOG_HEADERS = [
+  'log_id',
+  'task_id',
+  'task_name',
+  'group_name',
+  'list_name',
+  'log_date',
+  'slot_time',
+  'completed_at'
 ];
 
 function getOrCreateSheet() {
@@ -1185,6 +1838,32 @@ function getOrCreateSheet() {
   if (sheet.getLastRow() === 0) {
     const headerRange = sheet.getRange(1, 1, 1, HEADERS.length);
     headerRange.setValues([HEADERS]);
+    headerRange.setFontWeight('bold');
+    sheet.setFrozenRows(1);
+  } else {
+    // Auto-migrate existing sheets safely by filling any missing header columns
+    const lastCol = Math.max(HEADERS.length, sheet.getLastColumn());
+    const existingHeaders = sheet.getRange(1, 1, 1, lastCol).getDisplayValues()[0];
+    for (let c = 0; c < HEADERS.length; c++) {
+      if (!String(existingHeaders[c] || '').trim()) {
+        const cell = sheet.getRange(1, c + 1);
+        cell.setValue(HEADERS[c]);
+        cell.setFontWeight('bold');
+      }
+    }
+  }
+  return sheet;
+}
+
+function getOrCreateRepeatLogsSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(REPEAT_LOGS_SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(REPEAT_LOGS_SHEET_NAME);
+  }
+  if (sheet.getLastRow() === 0) {
+    const headerRange = sheet.getRange(1, 1, 1, REPEAT_LOG_HEADERS.length);
+    headerRange.setValues([REPEAT_LOG_HEADERS]);
     headerRange.setFontWeight('bold');
     sheet.setFrozenRows(1);
   }
@@ -1208,8 +1887,44 @@ function readAllTasks(sheet) {
   return tasks;
 }
 
+function readAllRepeatLogs(sheet) {
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2) return [];
+  const values = sheet.getRange(2, 1, lastRow - 1, REPEAT_LOG_HEADERS.length).getDisplayValues();
+  const logs = [];
+  for (let i = 0; i < values.length; i++) {
+    const row = values[i];
+    if (!row[0] && !row[1]) continue;
+    const obj = {};
+    for (let c = 0; c < REPEAT_LOG_HEADERS.length; c++) {
+      obj[REPEAT_LOG_HEADERS[c]] = row[c] || '';
+    }
+    logs.push(obj);
+  }
+  return logs;
+}
+
 function taskToRow(task) {
-  return HEADERS.map(h => (task[h] !== undefined && task[h] !== null) ? String(task[h]) : '');
+  return HEADERS.map(function(h) {
+    return (task[h] !== undefined && task[h] !== null) ? String(task[h]) : '';
+  });
+}
+
+function repeatLogToRow(log) {
+  return REPEAT_LOG_HEADERS.map(function(h) {
+    return (log[h] !== undefined && log[h] !== null) ? String(log[h]) : '';
+  });
+}
+
+// Repeating tasks never sit in Today or Finished: their Today state comes from the schedule and Habit logs
+function normalizeOp(op) {
+  if (!op || !op.task) return op;
+  const task = Object.assign({}, op.task);
+  if (String(task.repeat_type || '').trim() !== '') {
+    task.today = 'no';
+    task.completed = 'no';
+  }
+  return Object.assign({}, op, { task: task });
 }
 
 function jsonResponse(payload) {
@@ -1223,8 +1938,10 @@ function doGet(e) {
   lock.waitLock(15000);
   try {
     const sheet = getOrCreateSheet();
+    const logSheet = getOrCreateRepeatLogsSheet();
     const tasks = readAllTasks(sheet);
-    return jsonResponse({ status: 'ok', tasks: tasks });
+    const repeatLogs = readAllRepeatLogs(logSheet);
+    return jsonResponse({ status: 'ok', tasks: tasks, repeatLogs: repeatLogs });
   } catch (err) {
     return jsonResponse({ status: 'error', message: String(err) });
   } finally {
@@ -1237,13 +1954,16 @@ function doPost(e) {
   lock.waitLock(15000);
   try {
     const sheet = getOrCreateSheet();
+    const logSheet = getOrCreateRepeatLogsSheet();
     const body = JSON.parse(e.postData.contents || '{}');
     const ops = body.action === 'batch' && Array.isArray(body.operations)
       ? body.operations
       : [body];
 
+    let tasksChanged = false;
+
     for (let i = 0; i < ops.length; i++) {
-      const op = ops[i];
+      const op = normalizeOp(ops[i]);
       if (!op || !op.action) continue;
 
       if (op.action === 'create' && op.task) {
@@ -1251,6 +1971,7 @@ function doPost(e) {
         const range = sheet.getRange(nextRow, 1, 1, HEADERS.length);
         range.setNumberFormat('@');
         range.setValues([taskToRow(op.task)]);
+        tasksChanged = true;
       } else if (op.action === 'update' && op.task && op.task.id) {
         const lastRow = sheet.getLastRow();
         if (lastRow >= 2) {
@@ -1260,18 +1981,75 @@ function doPost(e) {
               const range = sheet.getRange(r + 2, 1, 1, HEADERS.length);
               range.setNumberFormat('@');
               range.setValues([taskToRow(op.task)]);
+              tasksChanged = true;
               break;
             }
           }
         }
       } else if (op.action === 'delete' && op.id) {
+        // Deliberately leaves RepeatLogs intact so deleted tasks remain visible in the Habit Tracker
         const lastRow = sheet.getLastRow();
         if (lastRow >= 2) {
           const ids = sheet.getRange(2, 1, lastRow - 1, 1).getDisplayValues();
           for (let r = ids.length - 1; r >= 0; r--) {
             if (ids[r][0] === String(op.id)) {
               sheet.deleteRow(r + 2);
+              tasksChanged = true;
               break;
+            }
+          }
+        }
+      } else if (op.action === 'log_repeat' && op.log && op.log.task_id && op.log.log_date) {
+        const slot = String(op.log.slot_time || 'anytime');
+        const lastRow = logSheet.getLastRow();
+        let updatedExisting = false;
+        if (lastRow >= 2) {
+          const rows = logSheet.getRange(2, 1, lastRow - 1, REPEAT_LOG_HEADERS.length).getDisplayValues();
+          for (let r = 0; r < rows.length; r++) {
+            if (rows[r][1] === String(op.log.task_id) &&
+                rows[r][5] === String(op.log.log_date) &&
+                String(rows[r][6] || 'anytime') === slot) {
+              const range = logSheet.getRange(r + 2, 1, 1, REPEAT_LOG_HEADERS.length);
+              range.setNumberFormat('@');
+              const merged = Object.assign({}, op.log, {
+                log_id: rows[r][0] || op.log.log_id,
+                slot_time: slot
+              });
+              range.setValues([repeatLogToRow(merged)]);
+              updatedExisting = true;
+              break;
+            }
+          }
+        }
+        if (!updatedExisting) {
+          const nextRow = logSheet.getLastRow() + 1;
+          const range = logSheet.getRange(nextRow, 1, 1, REPEAT_LOG_HEADERS.length);
+          range.setNumberFormat('@');
+          const entry = Object.assign({}, op.log, { slot_time: slot });
+          range.setValues([repeatLogToRow(entry)]);
+        }
+      } else if (op.action === 'delete_repeat_log') {
+        const lastRow = logSheet.getLastRow();
+        if (lastRow >= 2) {
+          const rows = logSheet.getRange(2, 1, lastRow - 1, REPEAT_LOG_HEADERS.length).getDisplayValues();
+          for (let r = rows.length - 1; r >= 0; r--) {
+            const matchById = op.log_id && rows[r][0] === String(op.log_id);
+            const matchByKey = op.task_id && op.log_date &&
+              rows[r][1] === String(op.task_id) &&
+              rows[r][5] === String(op.log_date) &&
+              String(rows[r][6] || 'anytime') === String(op.slot_time || 'anytime');
+            if (matchById || matchByKey) {
+              logSheet.deleteRow(r + 2);
+            }
+          }
+        }
+      } else if (op.action === 'clear_task_repeat_logs' && op.task_id) {
+        const lastRow = logSheet.getLastRow();
+        if (lastRow >= 2) {
+          const taskIds = logSheet.getRange(2, 2, lastRow - 1, 1).getDisplayValues();
+          for (let r = taskIds.length - 1; r >= 0; r--) {
+            if (taskIds[r][0] === String(op.task_id)) {
+              logSheet.deleteRow(r + 2);
             }
           }
         }
@@ -1279,37 +2057,387 @@ function doPost(e) {
     }
 
     const tasks = readAllTasks(sheet);
-    return jsonResponse({ status: 'ok', tasks: tasks });
+    const repeatLogs = readAllRepeatLogs(logSheet);
+
+    if (tasksChanged) {
+      try {
+        syncTasksToCalendar(tasks);
+      } catch (calErr) {
+        console.error('Calendar sync warning:', calErr);
+      }
+    }
+
+    return jsonResponse({ status: 'ok', tasks: tasks, repeatLogs: repeatLogs });
   } catch (err) {
     return jsonResponse({ status: 'error', message: String(err) });
   } finally {
     lock.releaseLock();
   }
+}
+
+/* ============================================================================
+   GOOGLE CALENDAR SYNC (One-off tasks + Daily / Weekly / Monthly / Yearly)
+   ============================================================================ */
+const CALENDAR_NAME = 'Tasks';
+const EVENT_DURATION_MINUTES = 30;
+const DEFAULT_DUE_TIME = '09:00'; // Used when a task/repeat has no explicit time. Set to '' for all-day events.
+const REMINDER_MINUTES = [0];     // Minutes before start (e.g., [0, 30] = at due time + 30 min prior)
+const TAG_SOURCE = 'source';
+const TAG_TASK_ID = 'task_id';
+const TAG_TASK_SIG = 'task_sig';
+const TAG_SLOT_KEY = 'slot_key';
+const SOURCE_VALUE = 'tasks-sheet-app';
+
+const ISO_TO_WEEKDAY = {
+  1: CalendarApp.Weekday.MONDAY,
+  2: CalendarApp.Weekday.TUESDAY,
+  3: CalendarApp.Weekday.WEDNESDAY,
+  4: CalendarApp.Weekday.THURSDAY,
+  5: CalendarApp.Weekday.FRIDAY,
+  6: CalendarApp.Weekday.SATURDAY,
+  7: CalendarApp.Weekday.SUNDAY
+};
+
+function getOrCreateTasksCalendar() {
+  const existing = CalendarApp.getCalendarsByName(CALENDAR_NAME);
+  if (existing.length > 0) return existing[0];
+  return CalendarApp.createCalendar(CALENDAR_NAME, {
+    summary: 'Auto-synced tasks from Tasks Google Sheet',
+    timeZone: Session.getScriptTimeZone()
+  });
+}
+
+function pad2Cal(n) {
+  return (n < 10 ? '0' : '') + String(n);
+}
+
+function formatYmdCal(y, m1, d) {
+  return y + '-' + pad2Cal(m1) + '-' + pad2Cal(d);
+}
+
+function daysInMonthCal(y, m1) {
+  return new Date(y, m1, 0).getDate();
+}
+
+function safeParseRepeatRule(raw) {
+  if (!raw) return {};
+  try {
+    const obj = JSON.parse(String(raw));
+    return obj && typeof obj === 'object' ? obj : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function parseTaskTimes(dateStr, rawTime, tz) {
+  dateStr = String(dateStr || '').trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
+
+  const timeStr = String(rawTime || '').trim() || DEFAULT_DUE_TIME;
+  if (timeStr && /^\d{2}:\d{2}$/.test(timeStr)) {
+    const start = Utilities.parseDate(dateStr + ' ' + timeStr, tz, 'yyyy-MM-dd HH:mm');
+    const end = new Date(start.getTime() + EVENT_DURATION_MINUTES * 60 * 1000);
+    return { isAllDay: false, start: start, end: end, timeKey: timeStr };
+  }
+
+  const allDayStart = Utilities.parseDate(dateStr, tz, 'yyyy-MM-dd');
+  return { isAllDay: true, start: allDayStart, end: allDayStart, timeKey: 'ALL_DAY' };
+}
+
+function buildBaseMeta(task, repeatLabel) {
+  const prefix = task.starred === 'yes' ? '★ ' : '';
+  const title = prefix + String(task.task_name || '').trim();
+  const context = [task.group_name, task.list_name]
+    .map(function(s) { return String(s || '').trim(); })
+    .filter(Boolean)
+    .join(' / ');
+  const description = [
+    String(task.task_description || '').trim(),
+    repeatLabel ? 'Repeat: ' + repeatLabel : '',
+    context ? 'List: ' + context : ''
+  ].filter(Boolean).join('\n\n');
+  return { title: title, description: description };
+}
+
+function applyRemindersAndTags(evOrSeries, tid, slotKey, sig, isAllDay) {
+  if (!isAllDay) {
+    evOrSeries.removeAllReminders();
+    for (let i = 0; i < REMINDER_MINUTES.length; i++) {
+      evOrSeries.addPopupReminder(REMINDER_MINUTES[i]);
+    }
+  }
+  evOrSeries.setTag(TAG_SOURCE, SOURCE_VALUE);
+  evOrSeries.setTag(TAG_TASK_ID, tid);
+  evOrSeries.setTag(TAG_SLOT_KEY, slotKey);
+  evOrSeries.setTag(TAG_TASK_SIG, sig);
+}
+
+function alignAnchorToIsoWeekdays(dateStr, isoDays) {
+  const parts = dateStr.split('-').map(Number);
+  const d = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+  const allowed = {};
+  for (let i = 0; i < isoDays.length; i++) allowed[isoDays[i]] = true;
+  for (let step = 0; step < 7; step++) {
+    const jsDay = d.getUTCDay();
+    const isoDay = jsDay === 0 ? 7 : jsDay;
+    if (allowed[isoDay]) {
+      return formatYmdCal(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate());
+    }
+    d.setUTCDate(d.getUTCDate() + 1);
+  }
+  return dateStr;
+}
+
+function syncTasksToCalendar(optionalTasks) {
+  const tasks = optionalTasks || readAllTasks(getOrCreateSheet());
+  const cal = getOrCreateTasksCalendar();
+  const tz = cal.getTimeZone() || Session.getScriptTimeZone();
+
+  const now = new Date();
+  const todayStr = Utilities.formatDate(now, tz, 'yyyy-MM-dd');
+  const todayParts = todayStr.split('-').map(Number);
+  const curY = todayParts[0];
+  const curM = todayParts[1]; // 1..12
+
+  let minTime = new Date(now.getTime() - 365 * 24 * 60 * 60 * 1000);
+  let maxTime = new Date(now.getTime() + 420 * 24 * 60 * 60 * 1000);
+  const desired = {};
+
+  function addDesired(key, item) {
+    desired[key] = item;
+    const tStart = item.parsed.start.getTime();
+    const pad = 2 * 24 * 60 * 60 * 1000;
+    if (tStart - pad < minTime.getTime()) minTime = new Date(tStart - pad);
+    if (tStart + pad > maxTime.getTime()) maxTime = new Date(tStart + pad);
+  }
+
+  for (let idx = 0; idx < tasks.length; idx++) {
+    const task = tasks[idx];
+    if (!task.id) continue;
+    const tid = String(task.id);
+    const repeatType = String(task.repeat_type || '').trim().toLowerCase();
+
+    if (!repeatType) {
+      // Standard one-off task
+      if (task.completed === 'yes' || !task.end_date) continue;
+      const parsed = parseTaskTimes(task.end_date, task.end_time, tz);
+      if (!parsed) continue;
+      const base = buildBaseMeta(task, '');
+      const slotKey = '';
+      const sig = JSON.stringify(['single', base.title, base.description, task.end_date.trim(), parsed.timeKey, EVENT_DURATION_MINUTES, REMINDER_MINUTES]);
+      addDesired(tid + '::' + slotKey, { isSeries: false, tid: tid, slotKey: slotKey, parsed: parsed, meta: base, sig: sig });
+      continue;
+    }
+
+    const rule = safeParseRepeatRule(task.repeat_rule);
+    const anchor = /^\d{4}-\d{2}-\d{2}$/.test(String(task.creation_date || '').trim())
+      ? String(task.creation_date).trim()
+      : todayStr;
+
+    if (repeatType === 'daily') {
+      const times = Array.isArray(rule.times)
+        ? rule.times.filter(function(t) { return /^\d{2}:\d{2}$/.test(String(t || '').trim()); })
+        : [];
+      const slots = times.length > 0 ? times : [String(task.end_time || '').trim()];
+      const base = buildBaseMeta(task, times.length > 0 ? 'Daily (' + times.join(', ') + ')' : 'Daily');
+
+      for (let s = 0; s < slots.length; s++) {
+        const rawT = slots[s];
+        const parsed = parseTaskTimes(anchor, rawT, tz);
+        if (!parsed) continue;
+        const slotKey = 'daily_' + (rawT || 'default');
+        const sig = JSON.stringify(['daily_series', base.title, base.description, anchor, parsed.timeKey, EVENT_DURATION_MINUTES, REMINDER_MINUTES]);
+        const recurrence = CalendarApp.newRecurrence().addDailyRule();
+        addDesired(tid + '::' + slotKey, { isSeries: true, tid: tid, slotKey: slotKey, parsed: parsed, meta: base, sig: sig, recurrence: recurrence });
+      }
+    } else if (repeatType === 'weekly') {
+      const isoDays = Array.isArray(rule.days)
+        ? rule.days.map(Number).filter(function(n) { return n >= 1 && n <= 7; })
+        : [];
+      if (isoDays.length === 0) continue;
+      const weekdays = isoDays.map(function(n) { return ISO_TO_WEEKDAY[n]; });
+      const alignedAnchor = alignAnchorToIsoWeekdays(anchor, isoDays);
+      const parsed = parseTaskTimes(alignedAnchor, task.end_time, tz);
+      if (!parsed) continue;
+      const names = ['', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      const base = buildBaseMeta(task, 'Weekly (' + isoDays.map(function(n) { return names[n]; }).join(', ') + ')');
+      const slotKey = 'weekly_series';
+      const sig = JSON.stringify(['weekly_series', base.title, base.description, alignedAnchor, isoDays.join(','), parsed.timeKey, EVENT_DURATION_MINUTES, REMINDER_MINUTES]);
+      const recurrence = CalendarApp.newRecurrence().addWeeklyRule().onlyOnWeekdays(weekdays);
+      addDesired(tid + '::' + slotKey, { isSeries: true, tid: tid, slotKey: slotKey, parsed: parsed, meta: base, sig: sig, recurrence: recurrence });
+    } else if (repeatType === 'monthly') {
+      // Concrete rolling events for the next 13 months so days 29-31 move to the last day of Feb & shorter months
+      const mDays = Array.isArray(rule.days)
+        ? rule.days.map(Number).filter(function(n) { return n >= 1 && n <= 31; })
+        : [];
+      if (mDays.length === 0) continue;
+      const base = buildBaseMeta(task, 'Monthly (' + mDays.join(', ') + ')');
+      const seenDates = {};
+      for (let mOff = 0; mOff <= 12; mOff++) {
+        const dt = new Date(Date.UTC(curY, curM - 1 + mOff, 1));
+        const y = dt.getUTCFullYear();
+        const m1 = dt.getUTCMonth() + 1;
+        const maxD = daysInMonthCal(y, m1);
+        for (let k = 0; k < mDays.length; k++) {
+          const effD = Math.min(mDays[k], maxD);
+          const dateStr = formatYmdCal(y, m1, effD);
+          if (seenDates[dateStr] || dateStr < todayStr) continue;
+          seenDates[dateStr] = true;
+          const parsed = parseTaskTimes(dateStr, task.end_time, tz);
+          if (!parsed) continue;
+          const slotKey = 'm_' + dateStr;
+          const sig = JSON.stringify(['monthly_occ', base.title, base.description, dateStr, parsed.timeKey, EVENT_DURATION_MINUTES, REMINDER_MINUTES]);
+          addDesired(tid + '::' + slotKey, { isSeries: false, tid: tid, slotKey: slotKey, parsed: parsed, meta: base, sig: sig });
+        }
+      }
+    } else if (repeatType === 'yearly') {
+      // Concrete rolling events (~13.5 months ahead), mapping Feb 29 -> Feb 28 in non-leap years
+      const yDates = Array.isArray(rule.dates)
+        ? rule.dates.filter(function(s) { return /^\d{2}-\d{2}$/.test(String(s || '').trim()); })
+        : [];
+      if (yDates.length === 0) continue;
+      const base = buildBaseMeta(task, 'Yearly (' + yDates.join(', ') + ')');
+      const horizonUtc = new Date(Date.UTC(curY, curM - 1, todayParts[2] + 410));
+      const horizonStr = formatYmdCal(horizonUtc.getUTCFullYear(), horizonUtc.getUTCMonth() + 1, horizonUtc.getUTCDate());
+      const seenY = {};
+      for (let yOff = 0; yOff <= 2; yOff++) {
+        const y = curY + yOff;
+        for (let k = 0; k < yDates.length; k++) {
+          const parts = String(yDates[k]).split('-').map(Number);
+          const m1 = parts[0];
+          const rawD = parts[1];
+          if (m1 < 1 || m1 > 12 || rawD < 1 || rawD > 31) continue;
+          const effD = Math.min(rawD, daysInMonthCal(y, m1));
+          const dateStr = formatYmdCal(y, m1, effD);
+          if (seenY[dateStr] || dateStr < todayStr || dateStr > horizonStr) continue;
+          seenY[dateStr] = true;
+          const parsed = parseTaskTimes(dateStr, task.end_time, tz);
+          if (!parsed) continue;
+          const slotKey = 'y_' + dateStr;
+          const sig = JSON.stringify(['yearly_occ', base.title, base.description, dateStr, parsed.timeKey, EVENT_DURATION_MINUTES, REMINDER_MINUTES]);
+          addDesired(tid + '::' + slotKey, { isSeries: false, tid: tid, slotKey: slotKey, parsed: parsed, meta: base, sig: sig });
+        }
+      }
+    }
+  }
+
+  const existingEvents = cal.getEvents(minTime, maxTime);
+  const byKey = {};
+  const seenSeriesIds = {};
+
+  for (let i = 0; i < existingEvents.length; i++) {
+    const ev = existingEvents[i];
+    if (ev.isRecurringEvent()) {
+      const series = ev.getEventSeries();
+      const sid = series.getId();
+      if (seenSeriesIds[sid]) continue;
+      seenSeriesIds[sid] = true;
+      if (series.getTag(TAG_SOURCE) !== SOURCE_VALUE) continue;
+      const tid = series.getTag(TAG_TASK_ID);
+      if (!tid) continue;
+      const slotKey = series.getTag(TAG_SLOT_KEY) || '';
+      const key = tid + '::' + slotKey;
+      if (!byKey[key]) byKey[key] = [];
+      byKey[key].push({ isSeries: true, ref: series, sig: series.getTag(TAG_TASK_SIG) || '' });
+    } else {
+      if (ev.getTag(TAG_SOURCE) !== SOURCE_VALUE) continue;
+      const tid = ev.getTag(TAG_TASK_ID);
+      if (!tid) continue;
+      const slotKey = ev.getTag(TAG_SLOT_KEY) || '';
+      const key = tid + '::' + slotKey;
+      if (!byKey[key]) byKey[key] = [];
+      byKey[key].push({ isSeries: false, ref: ev, sig: ev.getTag(TAG_TASK_SIG) || '' });
+    }
+  }
+
+  Object.keys(byKey).forEach(function(key) {
+    const list = byKey[key];
+    const target = desired[key];
+
+    if (!target) {
+      for (let i = 0; i < list.length; i++) {
+        if (list[i].isSeries) list[i].ref.deleteEventSeries();
+        else list[i].ref.deleteEvent();
+      }
+      return;
+    }
+
+    for (let i = 1; i < list.length; i++) {
+      if (list[i].isSeries) list[i].ref.deleteEventSeries();
+      else list[i].ref.deleteEvent();
+    }
+
+    if (list[0].isSeries === target.isSeries && list[0].sig === target.sig) {
+      delete desired[key];
+    } else {
+      if (list[0].isSeries) list[0].ref.deleteEventSeries();
+      else list[0].ref.deleteEvent();
+    }
+  });
+
+  Object.keys(desired).forEach(function(key) {
+    const item = desired[key];
+    const opts = { description: item.meta.description };
+    let created;
+    if (item.isSeries) {
+      created = item.parsed.isAllDay
+        ? cal.createAllDayEventSeries(item.meta.title, item.parsed.start, item.recurrence, opts)
+        : cal.createEventSeries(item.meta.title, item.parsed.start, item.parsed.end, item.recurrence, opts);
+    } else {
+      created = item.parsed.isAllDay
+        ? cal.createAllDayEvent(item.meta.title, item.parsed.start, opts)
+        : cal.createEvent(item.meta.title, item.parsed.start, item.parsed.end, opts);
+    }
+    applyRemindersAndTags(created, item.tid, item.slotKey, item.sig, item.parsed.isAllDay);
+  });
 }`;
 
     /* ========================================================================
-       STATE & STORAGE KEYS
+       CONSTANTS & HELPERS
        ======================================================================== */
+    const WEEKDAYS_ISO = [
+      { iso: 1, short: 'Mon' },
+      { iso: 2, short: 'Tue' },
+      { iso: 3, short: 'Wed' },
+      { iso: 4, short: 'Thu' },
+      { iso: 5, short: 'Fri' },
+      { iso: 6, short: 'Sat' },
+      { iso: 7, short: 'Sun' }
+    ];
+    const MONTH_NAMES_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const MONTH_NAMES_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const MAX_DAYS_IN_MONTH_PICKER = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
     const STORAGE_KEYS = {
       URL: 'tasks_apps_script_url_v1',
       CACHE: 'tasks_cache_v1',
+      REPEAT_LOGS: 'tasks_repeat_logs_v1',
       QUEUE: 'tasks_sync_queue_v1',
       TAB: 'tasks_active_tab_v1',
-      DISMISSED_TODAY: 'tasks_dismissed_today_v1'
+      DISMISSED_TODAY: 'tasks_dismissed_today_v1',
+      HABIT_TASK: 'tasks_habit_selected_v1'
     };
 
-    let state = {
-      apiUrl: localStorage.getItem(STORAGE_KEYS.URL) || '',
-      tasks: loadJson(STORAGE_KEYS.CACHE, []),
-      queue: loadJson(STORAGE_KEYS.QUEUE, []),
-      activeTab: localStorage.getItem(STORAGE_KEYS.TAB) || 'today',
-      filter: 'all', // 'all' | 'starred' | 'dated'
-      search: '',
-      syncState: 'idle', // 'idle' | 'syncing' | 'synced' | 'offline' | 'error'
-      isFlushing: false
-    };
+    function safeGetItem(key, fallback = '') {
+      try {
+        const v = localStorage.getItem(key);
+        return v !== null ? v : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
 
-    const $ = id => document.getElementById(id);
+    function safeSetItem(key, value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch (_) {}
+    }
+
+    function safeRemoveItem(key) {
+      try {
+        localStorage.removeItem(key);
+      } catch (_) {}
+    }
 
     function loadJson(key, fallback) {
       try {
@@ -1320,29 +2448,49 @@ function doPost(e) {
       }
     }
 
-    function saveLocal() {
-      localStorage.setItem(STORAGE_KEYS.CACHE, JSON.stringify(state.tasks));
-      localStorage.setItem(STORAGE_KEYS.QUEUE, JSON.stringify(state.queue));
-    }
+    const $ = id => document.getElementById(id);
 
-    /* ========================================================================
-       DATE & ID HELPERS (Strictly Local Timezone)
-       ======================================================================== */
     function getLocalTodayStr() {
       const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function parseYmd(dateStr) {
+      const [y, m, d] = String(dateStr || '').split('-').map(Number);
+      return { y, m, d };
+    }
+
+    function formatYmd(y, m1, d) {
+      return `${y}-${String(m1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    }
+
+    function daysInMonth(y, m1) {
+      return new Date(y, m1, 0).getDate();
+    }
+
+    function getIsoWeekday(dateStr) {
+      const { y, m, d } = parseYmd(dateStr);
+      const jsDay = new Date(y, m - 1, d).getDay();
+      return jsDay === 0 ? 7 : jsDay;
+    }
+
+    function addDaysToYmd(dateStr, delta) {
+      const { y, m, d } = parseYmd(dateStr);
+      const dt = new Date(y, m - 1, d + delta);
+      return formatYmd(dt.getFullYear(), dt.getMonth() + 1, dt.getDate());
     }
 
     function formatDisplayDateHeader() {
-      const d = new Date();
-      return d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+      return new Date().toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
     }
 
-    function generateId() {
-      return 't_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+    function formatLongDate(dateStr) {
+      const { y, m, d } = parseYmd(dateStr);
+      return new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function generateId(prefix = 't_') {
+      return prefix + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
     }
 
     function escapeHtml(str) {
@@ -1350,7 +2498,7 @@ function doPost(e) {
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, "&quot;")
+        .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
     }
 
@@ -1363,8 +2511,160 @@ function doPost(e) {
     }
 
     /* ========================================================================
+       APP STATE
+       ======================================================================== */
+    const nowInit = new Date();
+    let state = {
+      apiUrl: safeGetItem(STORAGE_KEYS.URL, ''),
+      tasks: loadJson(STORAGE_KEYS.CACHE, []),
+      repeatLogs: loadJson(STORAGE_KEYS.REPEAT_LOGS, []),
+      queue: loadJson(STORAGE_KEYS.QUEUE, []),
+      activeTab: safeGetItem(STORAGE_KEYS.TAB, 'today'),
+      filter: 'all',
+      search: '',
+      syncState: 'idle',
+      isFlushing: false,
+      // Habit Tracker UI state
+      habitTaskId: safeGetItem(STORAGE_KEYS.HABIT_TASK, ''),
+      habitYear: nowInit.getFullYear(),
+      habitMonth: nowInit.getMonth() + 1, // 1..12
+      habitSelectedDate: getLocalTodayStr()
+    };
+
+    // Modal form state for Repeat configuration
+    let formRepeat = { enabled: false, type: '', rule: null };
+    let repeatDraft = { type: 'daily', times: [], weeklyDays: [], monthlyDays: [], yearlyDates: [] };
+    let repeatOpenedFromToggle = false;
+
+    function saveLocal() {
+      safeSetItem(STORAGE_KEYS.CACHE, JSON.stringify(state.tasks));
+      safeSetItem(STORAGE_KEYS.REPEAT_LOGS, JSON.stringify(state.repeatLogs));
+      safeSetItem(STORAGE_KEYS.QUEUE, JSON.stringify(state.queue));
+    }
+
+    /* ========================================================================
+       REPEATING TASK SCHEDULE HELPERS
+       ======================================================================== */
+    function isRepeating(task) {
+      const t = String(task && task.repeat_type || '').trim().toLowerCase();
+      return t === 'daily' || t === 'weekly' || t === 'monthly' || t === 'yearly';
+    }
+
+    function parseRepeatRule(taskOrRaw) {
+      const raw = typeof taskOrRaw === 'string' ? taskOrRaw : (taskOrRaw && taskOrRaw.repeat_rule);
+      if (!raw) return {};
+      try {
+        const obj = typeof raw === 'object' ? raw : JSON.parse(raw);
+        return obj && typeof obj === 'object' ? obj : {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function formatYearlyChip(mmdd) {
+      const [m, d] = String(mmdd).split('-').map(Number);
+      if (!m || !d) return mmdd;
+      return `${MONTH_NAMES_SHORT[m - 1]} ${String(d).padStart(2, '0')}`;
+    }
+
+    function formatRepeatSummary(repeatType, rule) {
+      const t = String(repeatType || '').toLowerCase();
+      const r = rule && typeof rule === 'object' ? rule : {};
+
+      if (t === 'daily') {
+        const times = Array.isArray(r.times) ? [...r.times].sort() : [];
+        return times.length > 0 ? `Daily · ${times.join(', ')}` : 'Daily · Anytime';
+      }
+      if (t === 'weekly') {
+        const days = Array.isArray(r.days) ? [...r.days].map(Number).sort((a, b) => a - b) : [];
+        const labels = days.map(d => (WEEKDAYS_ISO.find(w => w.iso === d) || {}).short).filter(Boolean);
+        return labels.length > 0 ? `Weekly · ${labels.join(', ')}` : 'Weekly';
+      }
+      if (t === 'monthly') {
+        const days = Array.isArray(r.days) ? [...r.days].map(Number).sort((a, b) => a - b) : [];
+        return days.length > 0 ? `Monthly · Day ${days.join(', ')}` : 'Monthly';
+      }
+      if (t === 'yearly') {
+        const dates = Array.isArray(r.dates) ? [...r.dates].sort() : [];
+        return dates.length > 0 ? `Yearly · ${dates.map(formatYearlyChip).join(', ')}` : 'Yearly';
+      }
+      return '';
+    }
+
+    function getEffectiveMonthlyDays(daysArray, year, m1) {
+      const maxD = daysInMonth(year, m1);
+      const set = new Set();
+      (daysArray || []).forEach(raw => {
+        const n = Number(raw);
+        if (n >= 1 && n <= 31) set.add(Math.min(n, maxD));
+      });
+      return set;
+    }
+
+    function isRepeatScheduledOnDate(task, dateStr) {
+      if (!isRepeating(task) || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return false;
+      const type = String(task.repeat_type).trim().toLowerCase();
+      const rule = parseRepeatRule(task);
+      const { y, m, d } = parseYmd(dateStr);
+
+      if (type === 'daily') return true;
+      if (type === 'weekly') {
+        const days = Array.isArray(rule.days) ? rule.days.map(Number) : [];
+        return days.includes(getIsoWeekday(dateStr));
+      }
+      if (type === 'monthly') {
+        const effDays = getEffectiveMonthlyDays(rule.days, y, m);
+        return effDays.has(d);
+      }
+      if (type === 'yearly') {
+        const dates = Array.isArray(rule.dates) ? rule.dates : [];
+        for (let i = 0; i < dates.length; i++) {
+          const [rm, rd] = String(dates[i]).split('-').map(Number);
+          if (rm === m) {
+            const effD = Math.min(rd, daysInMonth(y, m));
+            if (effD === d) return true;
+          }
+        }
+        return false;
+      }
+      return false;
+    }
+
+    // Returns sorted array of slot times for a daily multi-time task, or [] for single-completion repeating tasks
+    function getDailySlots(task) {
+      if (!isRepeating(task) || String(task.repeat_type).trim().toLowerCase() !== 'daily') return [];
+      const rule = parseRepeatRule(task);
+      const times = Array.isArray(rule.times)
+        ? rule.times.map(s => String(s || '').trim()).filter(s => /^\d{2}:\d{2}$/.test(s))
+        : [];
+      return Array.from(new Set(times)).sort();
+    }
+
+    function getLogsForTaskDate(taskId, dateStr) {
+      return state.repeatLogs.filter(l => l.task_id === taskId && l.log_date === dateStr);
+    }
+
+    function getRepeatDayStatus(task, dateStr) {
+      const logs = getLogsForTaskDate(task.id, dateStr);
+      const slots = getDailySlots(task);
+      if (slots.length > 0) {
+        const doneSlots = new Set(logs.map(l => String(l.slot_time || 'anytime')));
+        let hit = 0;
+        slots.forEach(s => { if (doneSlots.has(s)) hit++; });
+        if (hit === slots.length) return { status: 'done', done: hit, total: slots.length, logs };
+        if (hit > 0) return { status: 'partial', done: hit, total: slots.length, logs };
+        return { status: 'none', done: 0, total: slots.length, logs };
+      }
+      if (logs.length > 0) return { status: 'done', done: logs.length, total: 1, logs };
+      return { status: 'none', done: 0, total: 1, logs };
+    }
+
+    function isRepeatTaskDoneForDate(task, dateStr) {
+      return getRepeatDayStatus(task, dateStr).status === 'done';
+    }
+
+    /* ========================================================================
        DISMISSED AUTO-DUE TASKS FOR TODAY
-       (Ensures even an auto-due task can be manually removed from Today view)
        ======================================================================== */
     function getDismissedTodaySet() {
       const today = getLocalTodayStr();
@@ -1377,18 +2677,18 @@ function doPost(e) {
       const today = getLocalTodayStr();
       const set = getDismissedTodaySet();
       set.add(id);
-      localStorage.setItem(STORAGE_KEYS.DISMISSED_TODAY, JSON.stringify({ date: today, ids: Array.from(set) }));
+      safeSetItem(STORAGE_KEYS.DISMISSED_TODAY, JSON.stringify({ date: today, ids: Array.from(set) }));
     }
 
     function removeDismissedToday(id) {
       const today = getLocalTodayStr();
       const set = getDismissedTodaySet();
       set.delete(id);
-      localStorage.setItem(STORAGE_KEYS.DISMISSED_TODAY, JSON.stringify({ date: today, ids: Array.from(set) }));
+      safeSetItem(STORAGE_KEYS.DISMISSED_TODAY, JSON.stringify({ date: today, ids: Array.from(set) }));
     }
 
     /* ========================================================================
-       SYNC ENGINE (Optimistic UI + Persistent Offline Queue + Google Sheets)
+       SYNC ENGINE (Optimistic UI + Offline Queue + Safe Merge)
        ======================================================================== */
     function updateSyncUI() {
       const dot = $('syncDot');
@@ -1420,7 +2720,6 @@ function doPost(e) {
     }
 
     function enqueueOperation(op) {
-      // Coalesce redundant operations on the same task ID while queued
       if (op.action === 'update') {
         const createIdx = state.queue.findIndex(q => q.action === 'create' && q.task.id === op.task.id);
         if (createIdx !== -1) {
@@ -1445,6 +2744,44 @@ function doPost(e) {
           return;
         }
         state.queue = state.queue.filter(q => !(q.action === 'update' && q.task.id === op.id));
+      } else if (op.action === 'log_repeat') {
+        const slot = op.log.slot_time || 'anytime';
+        state.queue = state.queue.filter(q => !(
+          q.action === 'delete_repeat_log' &&
+          q.task_id === op.log.task_id &&
+          q.log_date === op.log.log_date &&
+          (q.slot_time || 'anytime') === slot
+        ));
+        const existIdx = state.queue.findIndex(q =>
+          q.action === 'log_repeat' &&
+          q.log.task_id === op.log.task_id &&
+          q.log.log_date === op.log.log_date &&
+          (q.log.slot_time || 'anytime') === slot
+        );
+        if (existIdx !== -1) {
+          state.queue[existIdx].log = { ...op.log };
+          saveLocal();
+          flushQueue();
+          return;
+        }
+      } else if (op.action === 'delete_repeat_log') {
+        const slot = op.slot_time || 'anytime';
+        const createLogIdx = state.queue.findIndex(q =>
+          q.action === 'log_repeat' &&
+          ((op.log_id && q.log.log_id === op.log_id) ||
+           (q.log.task_id === op.task_id && q.log.log_date === op.log_date && (q.log.slot_time || 'anytime') === slot))
+        );
+        if (createLogIdx !== -1) {
+          state.queue.splice(createLogIdx, 1);
+          saveLocal();
+          updateSyncUI();
+          return;
+        }
+      } else if (op.action === 'clear_task_repeat_logs') {
+        state.queue = state.queue.filter(q => !(
+          (q.action === 'log_repeat' && q.log.task_id === op.task_id) ||
+          (q.action === 'delete_repeat_log' && q.task_id === op.task_id)
+        ));
       }
 
       state.queue.push(op);
@@ -1469,17 +2806,18 @@ function doPost(e) {
       try {
         const res = await fetch(state.apiUrl, {
           method: 'POST',
+          redirect: 'follow',
           body: JSON.stringify({ action: 'batch', operations: batchToSend })
         });
         const data = await res.json();
         if (data.status !== 'ok') throw new Error(data.message || 'Sync failed');
 
-        // Remove sent items from front of queue
         state.queue.splice(0, batchToSend.length);
 
-        // If no newer local edits arrived during flight, adopt server state
-        if (state.queue.length === 0 && Array.isArray(data.tasks)) {
-          state.tasks = data.tasks;
+        if (state.queue.length === 0) {
+          if (Array.isArray(data.tasks)) state.tasks = data.tasks;
+          // Only overwrite repeatLogs if the deployed Apps Script actually supports RepeatLogs
+          if (Array.isArray(data.repeatLogs)) state.repeatLogs = data.repeatLogs;
         }
 
         saveLocal();
@@ -1511,12 +2849,17 @@ function doPost(e) {
       updateSyncUI();
 
       try {
-        const res = await fetch(state.apiUrl);
+        const res = await fetch(state.apiUrl, {
+          method: 'GET',
+          redirect: 'follow',
+          cache: 'no-store'
+        });
         const data = await res.json();
         if (data.status !== 'ok') throw new Error(data.message || 'Fetch failed');
 
-        if (state.queue.length === 0 && Array.isArray(data.tasks)) {
-          state.tasks = data.tasks;
+        if (state.queue.length === 0) {
+          if (Array.isArray(data.tasks)) state.tasks = data.tasks;
+          if (Array.isArray(data.repeatLogs)) state.repeatLogs = data.repeatLogs;
           saveLocal();
         }
         state.syncState = 'synced';
@@ -1534,10 +2877,19 @@ function doPost(e) {
     /* ========================================================================
        TASK DOMAIN LOGIC & QUERIES
        ======================================================================== */
+    function isTaskActive(task) {
+      return isRepeating(task) || task.completed !== 'yes';
+    }
+
     function isTaskInToday(task) {
+      if (!task) return false;
+      const todayStr = getLocalTodayStr();
+
+      // Repeating tasks: in Today on scheduled days only (cannot be pinned or dismissed); stays visible once ticked
+      if (isRepeating(task)) return isRepeatScheduledOnDate(task, todayStr);
+
       if (task.completed === 'yes') return false;
       if (task.today === 'yes') return true;
-      const todayStr = getLocalTodayStr();
       if (task.end_date && task.end_date <= todayStr) {
         const dismissed = getDismissedTodaySet();
         if (!dismissed.has(task.id)) return true;
@@ -1548,11 +2900,10 @@ function doPost(e) {
     function getDynamicGroups() {
       const set = new Set();
       state.tasks.forEach(t => {
-        if (t.completed !== 'yes' && t.group_name && t.group_name.trim()) {
+        if (isTaskActive(t) && t.group_name && t.group_name.trim()) {
           set.add(t.group_name.trim());
         }
       });
-      // Keep active tab in list even if its last task was just completed
       if (state.activeTab.startsWith('group:')) {
         const currentGroup = state.activeTab.slice(6);
         if (currentGroup) set.add(currentGroup);
@@ -1563,6 +2914,7 @@ function doPost(e) {
     function matchesToolbarFilters(task) {
       if (state.filter === 'starred' && task.starred !== 'yes') return false;
       if (state.filter === 'dated' && !task.end_date) return false;
+      if (state.filter === 'repeating' && !isRepeating(task)) return false;
       if (state.search) {
         const q = state.search.toLowerCase();
         const hay = `${task.task_name} ${task.task_description} ${task.group_name} ${task.list_name}`.toLowerCase();
@@ -1573,12 +2925,10 @@ function doPost(e) {
 
     function sortTasks(tasks) {
       return [...tasks].sort((a, b) => {
-        // 1. Starred first
         const aStar = a.starred === 'yes' ? 0 : 1;
         const bStar = b.starred === 'yes' ? 0 : 1;
         if (aStar !== bStar) return aStar - bStar;
 
-        // 2. Dated tasks before undated tasks, earliest end_date first
         if (a.end_date && b.end_date) {
           if (a.end_date !== b.end_date) return a.end_date.localeCompare(b.end_date);
           if (a.end_time && b.end_time && a.end_time !== b.end_time) return a.end_time.localeCompare(b.end_time);
@@ -1588,27 +2938,30 @@ function doPost(e) {
           return 1;
         }
 
-        // 3. Newest created first
         return (b.id || '').localeCompare(a.id || '');
       });
     }
 
     /* ========================================================================
-       MUTATIONS
+       MUTATIONS (TASKS & REPEAT LOGS)
        ======================================================================== */
     function createTask(fields) {
+      const repeating = Boolean(fields.repeat_type);
+      const todayStr = getLocalTodayStr();
       const task = {
-        id: generateId(),
-        creation_date: getLocalTodayStr(),
-        end_date: (fields.end_date || '').trim(),
-        end_time: (fields.end_time || '').trim(),
+        id: generateId('t_'),
+        creation_date: todayStr,
+        end_date: repeating ? '' : (fields.end_date || '').trim(),
+        end_time: (repeating && fields.repeat_type === 'daily') ? '' : (fields.end_time || '').trim(),
         task_name: (fields.task_name || '').trim(),
         task_description: (fields.task_description || '').trim(),
         list_name: (fields.list_name || '').trim(),
         group_name: (fields.group_name || '').trim(),
         starred: fields.starred ? 'yes' : 'no',
         completed: 'no',
-        today: fields.today ? 'yes' : 'no'
+        today: (!repeating && fields.today) ? 'yes' : 'no',
+        repeat_type: repeating ? String(fields.repeat_type).trim() : '',
+        repeat_rule: repeating ? JSON.stringify(fields.repeat_rule || {}) : ''
       };
       state.tasks.unshift(task);
       saveLocal();
@@ -1637,7 +2990,7 @@ function doPost(e) {
 
     function toggleComplete(id) {
       const task = state.tasks.find(t => t.id === id);
-      if (!task) return;
+      if (!task || isRepeating(task)) return; // Repeating tasks never move to Finished
       const nextCompleted = task.completed === 'yes' ? 'no' : 'yes';
       updateTask(id, {
         completed: nextCompleted,
@@ -1656,12 +3009,16 @@ function doPost(e) {
       const task = state.tasks.find(t => t.id === id);
       if (!task) return;
 
+      if (isRepeating(task)) {
+        // Repeating tasks cannot be pinned to or removed from Today; they appear there on their scheduled days
+        showToast('Repeating tasks appear in Today on their scheduled days');
+        return;
+      }
+
       if (isTaskInToday(task)) {
-        // User is manually removing it from Today
         if (task.today === 'yes') {
           updateTask(id, { today: 'no' });
         } else {
-          // Was shown automatically due to end_date <= today
           addDismissedToday(id);
           renderApp();
         }
@@ -1673,12 +3030,118 @@ function doPost(e) {
       }
     }
 
+    function toggleRepeatLogEntry(task, dateStr, slotTime = 'anytime') {
+      if (!task) return;
+      const slot = String(slotTime || 'anytime');
+      const existingIdx = state.repeatLogs.findIndex(l =>
+        l.task_id === task.id &&
+        l.log_date === dateStr &&
+        String(l.slot_time || 'anytime') === slot
+      );
+
+      if (existingIdx !== -1) {
+        const removed = state.repeatLogs[existingIdx];
+        state.repeatLogs.splice(existingIdx, 1);
+        saveLocal();
+        renderApp();
+        enqueueOperation({
+          action: 'delete_repeat_log',
+          log_id: removed.log_id,
+          task_id: task.id,
+          log_date: dateStr,
+          slot_time: slot
+        });
+        showToast('Removed check-in');
+        return;
+      }
+
+      const log = {
+        log_id: generateId('r_'),
+        task_id: task.id,
+        task_name: (task.task_name || '').trim(),
+        group_name: (task.group_name || '').trim(),
+        list_name: (task.list_name || '').trim(),
+        log_date: dateStr,
+        slot_time: slot,
+        completed_at: new Date().toISOString()
+      };
+      state.repeatLogs.push(log);
+
+      saveLocal();
+      renderApp();
+      enqueueOperation({ action: 'log_repeat', log });
+      showToast(slot !== 'anytime' ? `Logged ${slot}` : 'Logged done');
+    }
+
+    function toggleSingleRepeatForDate(task, dateStr) {
+      const existingLogs = getLogsForTaskDate(task.id, dateStr);
+      if (existingLogs.length > 0) {
+        // Remove all logs for this single-occurrence task on that date
+        const toRemove = [...existingLogs];
+        state.repeatLogs = state.repeatLogs.filter(l => !(l.task_id === task.id && l.log_date === dateStr));
+        saveLocal();
+        renderApp();
+        toRemove.forEach(r => enqueueOperation({
+          action: 'delete_repeat_log',
+          log_id: r.log_id,
+          task_id: task.id,
+          log_date: dateStr,
+          slot_time: r.slot_time || 'anytime'
+        }));
+        showToast('Unmarked');
+        return;
+      }
+      toggleRepeatLogEntry(task, dateStr, 'anytime');
+    }
+
+    // Today-section tickbox for repeating tasks: logs or clears today's completion (shows in Habit Tracker)
+    function toggleRepeatDoneToday(task) {
+      if (!task) return;
+      const todayStr = getLocalTodayStr();
+      const slots = getDailySlots(task);
+      if (slots.length === 0) {
+        toggleSingleRepeatForDate(task, todayStr);
+        return;
+      }
+      // Multi-slot tasks: the tickbox marks every slot done, or clears them all
+      const doneSlots = new Set(getLogsForTaskDate(task.id, todayStr).map(l => String(l.slot_time || 'anytime')));
+      const allDone = slots.every(s => doneSlots.has(s));
+      slots.forEach(s => {
+        const isDone = doneSlots.has(s);
+        if (allDone ? isDone : !isDone) toggleRepeatLogEntry(task, todayStr, s);
+      });
+    }
+
+    function deleteSpecificRepeatLog(logId) {
+      const existing = state.repeatLogs.find(l => l.log_id === logId);
+      if (!existing) return;
+      state.repeatLogs = state.repeatLogs.filter(l => l.log_id !== logId);
+      saveLocal();
+      renderApp();
+      enqueueOperation({
+        action: 'delete_repeat_log',
+        log_id: existing.log_id,
+        task_id: existing.task_id,
+        log_date: existing.log_date,
+        slot_time: existing.slot_time || 'anytime'
+      });
+      showToast('Log removed');
+    }
+
+    function clearTaskRepeatHistory(taskId) {
+      state.repeatLogs = state.repeatLogs.filter(l => l.task_id !== taskId);
+      saveLocal();
+      renderApp();
+      enqueueOperation({ action: 'clear_task_repeat_logs', task_id: taskId });
+      showToast('History cleared');
+    }
+
     /* ========================================================================
-       RENDERING: TABS & VIEWS
+       RENDERING: TABS & TASK ROWS
        ======================================================================== */
     function setActiveTab(tab) {
       state.activeTab = tab;
-      localStorage.setItem(STORAGE_KEYS.TAB, tab);
+      safeSetItem(STORAGE_KEYS.TAB, tab);
       renderApp();
     }
 
@@ -1687,15 +3150,13 @@ function doPost(e) {
       const groups = getDynamicGroups();
 
       const todayCount = state.tasks.filter(isTaskInToday).length;
-      const allActiveCount = state.tasks.filter(t => t.completed !== 'yes').length;
-      const finishedCount = state.tasks.filter(t => t.completed === 'yes').length;
+      const allActiveCount = state.tasks.filter(isTaskActive).length;
+      const finishedCount = state.tasks.filter(t => !isRepeating(t) && t.completed === 'yes').length;
+      const habitsCount = state.tasks.filter(isRepeating).length;
 
-      // Fallback if active group tab no longer exists and has 0 tasks
       if (state.activeTab.startsWith('group:')) {
         const gName = state.activeTab.slice(6);
-        if (!groups.includes(gName)) {
-          state.activeTab = 'all';
-        }
+        if (!groups.includes(gName)) state.activeTab = 'all';
       }
 
       const items = [
@@ -1714,7 +3175,7 @@ function doPost(e) {
         html += `<span class="tab-divider" aria-hidden="true"></span>`;
         html += groups.map(g => {
           const tabId = `group:${g}`;
-          const count = state.tasks.filter(t => t.completed !== 'yes' && (t.group_name || '').trim() === g).length;
+          const count = state.tasks.filter(t => isTaskActive(t) && (t.group_name || '').trim() === g).length;
           return `
             <button class="tab-btn ${state.activeTab === tabId ? 'active' : ''}" data-tab="${escapeHtml(tabId)}">
               <span>${escapeHtml(g)}</span>
@@ -1730,6 +3191,10 @@ function doPost(e) {
           <span>Finished</span>
           <span class="tab-count">${finishedCount}</span>
         </button>
+        <button class="tab-btn ${state.activeTab === 'habits' ? 'active' : ''}" data-tab="habits">
+          <span>Habits</span>
+          <span class="tab-count">${habitsCount}</span>
+        </button>
       `;
 
       nav.innerHTML = html;
@@ -1740,23 +3205,33 @@ function doPost(e) {
 
     function renderTaskRow(task, options = {}) {
       const todayStr = getLocalTodayStr();
-      const isCompleted = task.completed === 'yes';
+      const repeating = isRepeating(task);
+      // Repeating tasks count as completed for the day once today's check-in is logged
+      const isCompleted = repeating ? isRepeatTaskDoneForDate(task, todayStr) : task.completed === 'yes';
+      const inTodayView = Boolean(options.inTodayView);
       const inToday = isTaskInToday(task);
-      const isOverdue = !isCompleted && task.end_date && task.end_date < todayStr;
-      const isDueToday = !isCompleted && task.end_date && task.end_date === todayStr;
+      const isOverdue = !repeating && !isCompleted && task.end_date && task.end_date < todayStr;
+      const isDueToday = !repeating && !isCompleted && task.end_date && task.end_date === todayStr;
 
       const badges = [];
-      if (isOverdue) {
-        badges.push(`<span class="meta-tag solid">OVERDUE</span>`);
-      } else if (isDueToday) {
-        badges.push(`<span class="meta-tag strong-outline">DUE TODAY</span>`);
-      }
-
-      if (task.end_date) {
-        const timePart = task.end_time ? ` ${task.end_time}` : '';
-        badges.push(`<span class="meta-tag">${escapeHtml(task.end_date + timePart)}</span>`);
-      } else if (task.end_time) {
-        badges.push(`<span class="meta-tag">${escapeHtml(task.end_time)}</span>`);
+      if (repeating) {
+        const rule = parseRepeatRule(task);
+        badges.push(`<span class="meta-tag strong-outline">&#8635; ${escapeHtml(formatRepeatSummary(task.repeat_type, rule))}</span>`);
+        if (task.end_time && String(task.repeat_type).toLowerCase() !== 'daily') {
+          badges.push(`<span class="meta-tag">${escapeHtml(task.end_time)}</span>`);
+        }
+      } else {
+        if (isOverdue) {
+          badges.push(`<span class="meta-tag solid">OVERDUE</span>`);
+        } else if (isDueToday) {
+          badges.push(`<span class="meta-tag strong-outline">DUE TODAY</span>`);
+        }
+        if (task.end_date) {
+          const timePart = task.end_time ? ` ${task.end_time}` : '';
+          badges.push(`<span class="meta-tag">${escapeHtml(task.end_date + timePart)}</span>`);
+        } else if (task.end_time) {
+          badges.push(`<span class="meta-tag">${escapeHtml(task.end_time)}</span>`);
+        }
       }
 
       if (options.showContext) {
@@ -1766,21 +3241,65 @@ function doPost(e) {
         badges.push(`<span class="meta-tag">${escapeHtml(path)}</span>`);
       }
 
-      const todayBtnHtml = !isCompleted ? `
-        <button class="action-chip ${inToday ? 'active' : ''}" data-action="today" data-id="${escapeHtml(task.id)}" title="${inToday ? 'Remove from Today' : 'Add to Today'}">
-          ${inToday ? '&minus; Today' : '+ Today'}
-        </button>
-      ` : `
-        <button class="action-chip" data-action="complete" data-id="${escapeHtml(task.id)}" title="Restore task">
-          Restore
-        </button>
-      `;
+      // Daily multi-time slot buttons
+      let dailySlotsHtml = '';
+      const dailySlots = repeating ? getDailySlots(task) : [];
+      if (dailySlots.length > 0) {
+        const logsToday = new Set(getLogsForTaskDate(task.id, todayStr).map(l => String(l.slot_time || 'anytime')));
+        dailySlotsHtml = `
+          <div class="repeat-slots-row">
+            ${dailySlots.map(slot => {
+              const done = logsToday.has(slot);
+              return `
+                <button type="button" class="slot-chip ${done ? 'done' : ''}" data-action="repeat-slot" data-id="${escapeHtml(task.id)}" data-slot="${escapeHtml(slot)}" title="${done ? 'Undo logged time' : 'Log done for ' + escapeHtml(slot)}">
+                  <span>${done ? '&#10003;' : '&#9675;'}</span>
+                  <span>${escapeHtml(slot)}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      // Left control: finishing tickbox ONLY for non-repeating tasks!
+      const todayTickHtml = `<button class="check-btn ${isCompleted ? 'checked' : ''}" data-action="repeat-complete" data-id="${escapeHtml(task.id)}" aria-label="${isCompleted ? 'Mark not done today' : 'Mark done today'}" title="${isCompleted ? 'Undo today check-in' : 'Log done for today (adds to Habit Tracker)'}">
+            ${isCompleted ? '&#10003;' : ''}
+          </button>`;
+      const leftControlHtml = (repeating && inTodayView)
+        ? todayTickHtml
+        : repeating
+        ? `<span class="repeat-glyph" title="Repeating task (no finishing tickbox — delete in edit)" aria-label="Repeating task">&#8635;</span>`
+        : `<button class="check-btn ${isCompleted ? 'checked' : ''}" data-action="complete" data-id="${escapeHtml(task.id)}" aria-label="${isCompleted ? 'Mark incomplete' : 'Mark complete'}">
+            ${isCompleted ? '&#10003;' : ''}
+          </button>`;
+
+      // Right action chips
+      let actionsHtml = '';
+      if (repeating) {
+        // No Today chip for repeating tasks; the Today section uses the tickbox instead
+        const doneTodaySingle = dailySlots.length === 0 && isCompleted;
+        actionsHtml = (!inTodayView && dailySlots.length === 0)
+          ? `<button class="action-chip done-chip ${doneTodaySingle ? 'logged' : ''}" data-action="repeat-done" data-id="${escapeHtml(task.id)}" title="${doneTodaySingle ? 'Undo today check-in' : 'Log done for today'}">
+              ${doneTodaySingle ? '&#10003; Done' : 'Done'}
+            </button>`
+          : '';
+      } else if (!isCompleted) {
+        actionsHtml = `
+          <button class="action-chip ${inToday ? 'active' : ''}" data-action="today" data-id="${escapeHtml(task.id)}" title="${inToday ? 'Remove from Today' : 'Add to Today'}">
+            ${inToday ? '&minus; Today' : '+ Today'}
+          </button>
+        `;
+      } else {
+        actionsHtml = `
+          <button class="action-chip" data-action="complete" data-id="${escapeHtml(task.id)}" title="Restore task">
+            Restore
+          </button>
+        `;
+      }
 
       return `
         <div class="task-row ${isCompleted ? 'is-completed' : ''}" data-id="${escapeHtml(task.id)}">
-          <button class="check-btn ${isCompleted ? 'checked' : ''}" data-action="complete" data-id="${escapeHtml(task.id)}" aria-label="${isCompleted ? 'Mark incomplete' : 'Mark complete'}">
-            ${isCompleted ? '&#10003;' : ''}
-          </button>
+          ${leftControlHtml}
 
           <div class="task-main" data-action="edit" data-id="${escapeHtml(task.id)}">
             <div class="task-title-line">
@@ -1788,10 +3307,11 @@ function doPost(e) {
             </div>
             ${task.task_description ? `<div class="task-desc">${escapeHtml(task.task_description)}</div>` : ''}
             ${badges.length ? `<div class="task-meta">${badges.join('')}</div>` : ''}
+            ${dailySlotsHtml}
           </div>
 
           <div class="task-actions">
-            ${todayBtnHtml}
+            ${actionsHtml}
             <button class="star-btn ${task.starred === 'yes' ? 'starred' : ''}" data-action="star" data-id="${escapeHtml(task.id)}" aria-label="Toggle star" title="Star">
               ${task.starred === 'yes' ? '&#9733;' : '&#9734;'}
             </button>
@@ -1800,8 +3320,39 @@ function doPost(e) {
       `;
     }
 
-    function renderGroupedLists(tasks, groupNameForAddBtn = '') {
-      // Organize tasks into lists; blank list_name goes into "General"
+    // Generic titled section used by the Today view
+    function renderSectionBlock(title, count, innerHtml) {
+      return `
+        <section class="group-section">
+          <div class="group-header">
+            <div class="group-header-left">
+              <h2 class="group-title">${title}</h2>
+              <span class="group-badge">${count}</span>
+            </div>
+          </div>
+          <div class="group-body">${innerHtml}</div>
+        </section>`;
+    }
+
+    // Separate "Repeating" group used in All view and in each group tab
+    function renderRepeatingSection(tasks, groupKey) {
+      return `
+        <section class="group-section">
+          <div class="group-header">
+            <div class="group-header-left">
+              <h2 class="group-title">&#8635; Repeating</h2>
+              <span class="group-badge">${tasks.length}</span>
+            </div>
+            <button class="group-add-btn" data-add-repeat="${escapeHtml(groupKey)}">+ Repeat</button>
+          </div>
+          <div class="group-body">
+            ${renderGroupedLists(tasks)}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderGroupedLists(tasks) {
       const listsMap = new Map();
       tasks.forEach(t => {
         const listKey = (t.list_name || '').trim() || 'General';
@@ -1809,7 +3360,6 @@ function doPost(e) {
         listsMap.get(listKey).push(t);
       });
 
-      // Put "General" first if present, then alphabetical lists
       const listNames = Array.from(listsMap.keys()).sort((a, b) => {
         if (a === 'General') return -1;
         if (b === 'General') return 1;
@@ -1832,17 +3382,443 @@ function doPost(e) {
       }).join('');
     }
 
+    /* ========================================================================
+       RENDERING: HABIT TRACKER CALENDAR TAB
+       ======================================================================== */
+    function getHabitSelectableTasks() {
+      const active = state.tasks.filter(isRepeating).map(t => ({
+        id: t.id,
+        name: (t.task_name || '').trim() || 'Untitled Task',
+        group: (t.group_name || '').trim(),
+        list: (t.list_name || '').trim(),
+        active: true,
+        task: t
+      }));
+      const activeIds = new Set(active.map(x => x.id));
+
+      const deletedMap = new Map();
+      state.repeatLogs.forEach(log => {
+        if (!log || !log.task_id || activeIds.has(log.task_id)) return;
+        const prev = deletedMap.get(log.task_id);
+        if (!prev || (log.completed_at || '') >= (prev.lastAt || '')) {
+          deletedMap.set(log.task_id, {
+            id: log.task_id,
+            name: (log.task_name || '').trim() || 'Unnamed Task',
+            group: (log.group_name || '').trim(),
+            list: (log.list_name || '').trim(),
+            active: false,
+            lastAt: log.completed_at || '',
+            task: null
+          });
+        }
+      });
+
+      const deleted = Array.from(deletedMap.values()).sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+      active.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+      return { active, deleted };
+    }
+
+    function computeHabitStats(entry, year, m1) {
+      const todayStr = getLocalTodayStr();
+      const totalDaysInMonth = daysInMonth(year, m1);
+      const taskId = entry.id;
+      const taskLogs = state.repeatLogs.filter(l => l.task_id === taskId);
+
+      // Unique completed days all-time
+      const allCompletedDates = new Set(taskLogs.map(l => l.log_date));
+      let doneThisMonth = 0;
+      let scheduledThisMonth = 0;
+
+      for (let d = 1; d <= totalDaysInMonth; d++) {
+        const ds = formatYmd(year, m1, d);
+        if (entry.active) {
+          const sched = isRepeatScheduledOnDate(entry.task, ds);
+          const st = getRepeatDayStatus(entry.task, ds);
+          if (sched) scheduledThisMonth++;
+          if (st.status === 'done') doneThisMonth++;
+        } else {
+          if (allCompletedDates.has(ds)) doneThisMonth++;
+        }
+      }
+
+      // Current streak (for active repeating tasks)
+      let streak = null;
+      if (entry.active) {
+        streak = 0;
+        const creationStr = /^\d{4}-\d{2}-\d{2}$/.test(String(entry.task.creation_date || '').trim())
+          ? entry.task.creation_date.trim()
+          : '';
+        for (let back = 0; back < 400; back++) {
+          const ds = addDaysToYmd(todayStr, -back);
+          const sched = isRepeatScheduledOnDate(entry.task, ds);
+          const done = isRepeatTaskDoneForDate(entry.task, ds);
+          if (!sched) {
+            if (done) streak++;
+            continue;
+          }
+          if (done) {
+            streak++;
+          } else {
+            if (back === 0) continue; // Don't break streak before today ends
+            break;
+          }
+          if (creationStr && ds < creationStr && !done) break;
+        }
+      }
+
+      return {
+        doneThisMonth,
+        scheduledThisMonth: entry.active ? scheduledThisMonth : null,
+        streak,
+        allTimeDays: allCompletedDates.size
+      };
+    }
+
+    function renderHabitsView(container) {
+      const { active, deleted } = getHabitSelectableTasks();
+      const allItems = [...active, ...deleted];
+
+      if (allItems.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3>No repeating tasks yet</h3>
+            <p>Tick <strong>&#8635; Repeat</strong> when creating or editing a task to track daily, weekly, monthly, or yearly completions in this calendar.</p>
+            <button class="btn btn-solid" id="emptyHabitNewBtn">+ Create Repeating Task</button>
+          </div>
+        `;
+        $('emptyHabitNewBtn')?.addEventListener('click', () => {
+          openTaskModal();
+          setTimeout(() => {
+            const cb = $('fieldRepeat');
+            cb.checked = true;
+            cb.dispatchEvent(new Event('change'));
+          }, 50);
+        });
+        return;
+      }
+
+      if (!state.habitTaskId || !allItems.some(i => i.id === state.habitTaskId)) {
+        state.habitTaskId = allItems[0].id;
+        safeSetItem(STORAGE_KEYS.HABIT_TASK, state.habitTaskId);
+      }
+
+      const selected = allItems.find(i => i.id === state.habitTaskId);
+      const y = state.habitYear;
+      const m1 = state.habitMonth;
+      const todayStr = getLocalTodayStr();
+      const totalDays = daysInMonth(y, m1);
+      const firstIsoWeekday = getIsoWeekday(formatYmd(y, m1, 1)); // 1=Mon..7=Sun
+      const leadingBlanks = firstIsoWeekday - 1;
+      const stats = computeHabitStats(selected, y, m1);
+
+      let optionsHtml = '';
+      if (active.length > 0) {
+        optionsHtml += `<optgroup label="Active Repeating">` +
+          active.map(it => `<option value="${escapeHtml(it.id)}" ${it.id === selected.id ? 'selected' : ''}>${escapeHtml(it.name)}</option>`).join('') +
+          `</optgroup>`;
+      }
+      if (deleted.length > 0) {
+        optionsHtml += `<optgroup label="Deleted / Past Repeating">` +
+          deleted.map(it => `<option value="${escapeHtml(it.id)}" ${it.id === selected.id ? 'selected' : ''}>${escapeHtml(it.name)} (Deleted)</option>`).join('') +
+          `</optgroup>`;
+      }
+
+      const metaParts = [];
+      if (selected.active) {
+        const rule = parseRepeatRule(selected.task);
+        metaParts.push(`<span class="meta-tag strong-outline">&#8635; ${escapeHtml(formatRepeatSummary(selected.task.repeat_type, rule))}</span>`);
+      } else {
+        metaParts.push(`<span class="meta-tag solid">DELETED</span>`);
+        metaParts.push(`<span>Showing saved completion history</span>`);
+      }
+      const ctx = [selected.group || 'General', selected.list].filter(Boolean).join(' / ');
+      metaParts.push(`<span class="meta-tag">${escapeHtml(ctx)}</span>`);
+
+      // Build calendar cells
+      let cellsHtml = '';
+      for (let i = 0; i < leadingBlanks; i++) {
+        cellsHtml += `<div class="cal-cell cal-empty"></div>`;
+      }
+
+      const creationDate = selected.active && /^\d{4}-\d{2}-\d{2}$/.test(String(selected.task.creation_date || '').trim())
+        ? selected.task.creation_date.trim()
+        : '0000-00-00';
+
+      for (let d = 1; d <= totalDays; d++) {
+        const ds = formatYmd(y, m1, d);
+        const isToday = ds === todayStr;
+        const isSel = ds === state.habitSelectedDate;
+        const classes = ['cal-cell'];
+        let subLabel = '';
+        let styleAttr = '';
+
+        if (selected.active) {
+          const sched = isRepeatScheduledOnDate(selected.task, ds);
+          const st = getRepeatDayStatus(selected.task, ds);
+
+          if (st.status === 'done') {
+            classes.push('is-done');
+            if (st.total > 1) subLabel = `${st.done}/${st.total}`;
+          } else if (st.status === 'partial') {
+            classes.push('is-partial');
+            const pct = Math.max(15, Math.round((st.done / st.total) * 100));
+            styleAttr = `style="--fill-pct:${pct}%;"`;
+            subLabel = `${st.done}/${st.total}`;
+          } else if (sched) {
+            if (ds < todayStr && ds >= creationDate) classes.push('is-missed');
+            else if (ds > todayStr) classes.push('is-upcoming');
+          }
+        } else {
+          const logs = getLogsForTaskDate(selected.id, ds);
+          if (logs.length > 0) {
+            classes.push('is-done');
+            if (logs.length > 1) subLabel = `${logs.length}×`;
+          }
+        }
+
+        if (isToday) classes.push('is-today');
+        if (isSel) classes.push('is-selected');
+
+        cellsHtml += `
+          <button type="button" class="${classes.join(' ')}" ${styleAttr} data-habit-date="${ds}" aria-label="${ds}">
+            <span class="cal-day-num">${d}</span>
+            ${subLabel ? `<span class="cal-sub">${escapeHtml(subLabel)}</span>` : ''}
+          </button>
+        `;
+      }
+
+      // Selected day detail panel
+      const selDate = state.habitSelectedDate;
+      const selLogs = getLogsForTaskDate(selected.id, selDate);
+      let detailBodyHtml = '';
+      let statusBadge = '';
+
+      if (selected.active) {
+        const sched = isRepeatScheduledOnDate(selected.task, selDate);
+        const st = getRepeatDayStatus(selected.task, selDate);
+        const slots = getDailySlots(selected.task);
+
+        if (st.status === 'done') statusBadge = `<span class="meta-tag solid">COMPLETED</span>`;
+        else if (st.status === 'partial') statusBadge = `<span class="meta-tag strong-outline">PARTIAL (${st.done}/${st.total})</span>`;
+        else if (sched) statusBadge = `<span class="meta-tag strong-outline">${selDate < todayStr ? 'MISSED' : 'SCHEDULED'}</span>`;
+        else statusBadge = `<span class="meta-tag">NOT SCHEDULED</span>`;
+
+        if (slots.length > 0) {
+          const doneMap = new Map(selLogs.map(l => [String(l.slot_time || 'anytime'), l]));
+          detailBodyHtml = `
+            <div class="repeat-slots-row">
+              ${slots.map(slot => {
+                const hit = doneMap.get(slot);
+                return `
+                  <button type="button" class="slot-chip ${hit ? 'done' : ''}" data-habit-toggle-slot="${escapeHtml(slot)}" data-habit-date="${escapeHtml(selDate)}">
+                    <span>${hit ? '&#10003;' : '&#9675;'}</span>
+                    <span>${escapeHtml(slot)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `;
+          const extras = selLogs.filter(l => !slots.includes(String(l.slot_time || 'anytime')));
+          if (extras.length > 0) {
+            detailBodyHtml += `
+              <div class="day-log-list">
+                ${extras.map(l => `
+                  <div class="day-log-item">
+                    <span>Extra log: <strong>${escapeHtml(l.slot_time || 'anytime')}</strong></span>
+                    <button type="button" class="btn btn-danger btn-sm" data-habit-del-log="${escapeHtml(l.log_id)}">Remove</button>
+                  </div>
+                `).join('')}
+              </div>
+            `;
+          }
+        } else {
+          const isDone = selLogs.length > 0;
+          detailBodyHtml = `
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+              <span class="view-subtitle">${isDone ? `Logged ${selLogs.length} time${selLogs.length === 1 ? '' : 's'} on this day.` : 'No completion logged on this day.'}</span>
+              <button type="button" class="btn btn-sm ${isDone ? 'btn-solid' : 'btn-outline'}" id="habitToggleSingleBtn" data-habit-date="${escapeHtml(selDate)}">
+                ${isDone ? '&#10003; Done (Undo)' : 'Mark Done'}
+              </button>
+            </div>
+          `;
+        }
+      } else {
+        statusBadge = selLogs.length > 0
+          ? `<span class="meta-tag solid">${selLogs.length} LOG${selLogs.length === 1 ? '' : 'S'}</span>`
+          : `<span class="meta-tag">NO LOGS</span>`;
+        if (selLogs.length === 0) {
+          detailBodyHtml = `<span class="view-subtitle">No completion recorded on this day.</span>`;
+        } else {
+          detailBodyHtml = `
+            <div class="day-log-list">
+              ${selLogs.map(l => {
+                const timeLbl = l.slot_time && l.slot_time !== 'anytime' ? l.slot_time : 'Completed';
+                return `
+                  <div class="day-log-item">
+                    <span><strong>${escapeHtml(timeLbl)}</strong></span>
+                    <button type="button" class="btn btn-danger btn-sm" data-habit-del-log="${escapeHtml(l.log_id)}">Remove</button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+        }
+      }
+
+      container.innerHTML = `
+        <div class="view-header">
+          <div>
+            <div class="view-title">Habit Tracker</div>
+            <div class="view-subtitle">Completion calendar for repeating tasks (including deleted tasks)</div>
+          </div>
+          ${!selected.active ? `<button type="button" class="btn btn-danger btn-sm" id="clearHabitHistoryBtn">Delete History</button>` : ''}
+        </div>
+
+        <div class="habit-controls-card">
+          <div class="habit-select-row">
+            <select id="habitTaskSelect" class="habit-select" aria-label="Select repeating task">
+              ${optionsHtml}
+            </select>
+          </div>
+          <div class="habit-meta-line">${metaParts.join('')}</div>
+        </div>
+
+        <div class="habit-stats-grid">
+          <div class="stat-card">
+            <div class="stat-val">${stats.doneThisMonth}</div>
+            <div class="stat-label">Done (Mo)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">${stats.scheduledThisMonth !== null ? stats.scheduledThisMonth : '&mdash;'}</div>
+            <div class="stat-label">Scheduled</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">${stats.streak !== null ? stats.streak : '&mdash;'}</div>
+            <div class="stat-label">Streak</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">${stats.allTimeDays}</div>
+            <div class="stat-label">All-Time</div>
+          </div>
+        </div>
+
+        <div class="calendar-card">
+          <div class="cal-header">
+            <button type="button" class="icon-btn" id="calPrevBtn" aria-label="Previous month">&lsaquo;</button>
+            <div class="cal-month-title">${MONTH_NAMES_FULL[m1 - 1]} ${y}</div>
+            <div class="cal-nav-group">
+              <button type="button" class="pill-btn" id="calTodayBtn">Today</button>
+              <button type="button" class="icon-btn" id="calNextBtn" aria-label="Next month">&rsaquo;</button>
+            </div>
+          </div>
+          <div class="cal-weekdays">
+            ${WEEKDAYS_ISO.map(w => `<div class="cal-weekday">${w.short}</div>`).join('')}
+          </div>
+          <div class="cal-grid">${cellsHtml}</div>
+          <div class="cal-legend">
+            <span class="legend-item"><span class="legend-swatch done"></span>Done</span>
+            <span class="legend-item"><span class="legend-swatch partial"></span>Partial</span>
+            <span class="legend-item"><span class="legend-swatch missed"></span>Missed</span>
+            <span class="legend-item"><span class="legend-swatch upcoming"></span>Upcoming (dot)</span>
+            <span class="legend-item"><span class="legend-swatch today"></span>Today</span>
+          </div>
+        </div>
+
+        <div class="day-detail-card">
+          <div class="day-detail-header">
+            <span class="day-detail-title">${escapeHtml(formatLongDate(selDate))}</span>
+            ${statusBadge}
+          </div>
+          ${detailBodyHtml}
+        </div>
+      `;
+
+      $('habitTaskSelect').addEventListener('change', e => {
+        state.habitTaskId = e.target.value;
+        safeSetItem(STORAGE_KEYS.HABIT_TASK, state.habitTaskId);
+        renderView();
+      });
+
+      $('calPrevBtn').addEventListener('click', () => {
+        state.habitMonth -= 1;
+        if (state.habitMonth < 1) { state.habitMonth = 12; state.habitYear -= 1; }
+        renderView();
+      });
+
+      $('calNextBtn').addEventListener('click', () => {
+        state.habitMonth += 1;
+        if (state.habitMonth > 12) { state.habitMonth = 1; state.habitYear += 1; }
+        renderView();
+      });
+
+      $('calTodayBtn').addEventListener('click', () => {
+        const now = new Date();
+        state.habitYear = now.getFullYear();
+        state.habitMonth = now.getMonth() + 1;
+        state.habitSelectedDate = getLocalTodayStr();
+        renderView();
+      });
+
+      container.querySelectorAll('[data-habit-date].cal-cell').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.habitSelectedDate = btn.dataset.habitDate;
+          renderView();
+        });
+      });
+
+      container.querySelectorAll('[data-habit-toggle-slot]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (selected.active && selected.task) {
+            toggleRepeatLogEntry(selected.task, btn.dataset.habitDate, btn.dataset.habitToggleSlot);
+          }
+        });
+      });
+
+      $('habitToggleSingleBtn')?.addEventListener('click', e => {
+        if (selected.active && selected.task) {
+          toggleSingleRepeatForDate(selected.task, e.currentTarget.dataset.habitDate);
+        }
+      });
+
+      container.querySelectorAll('[data-habit-del-log]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          deleteSpecificRepeatLog(btn.dataset.habitDelLog);
+        });
+      });
+
+      $('clearHabitHistoryBtn')?.addEventListener('click', () => {
+        if (!confirm(`Permanently delete saved completion history for "${selected.name}"?`)) return;
+        clearTaskRepeatHistory(selected.id);
+      });
+    }
+
     function renderView() {
       const container = $('viewContainer');
+      const isHabits = state.activeTab === 'habits';
+      $('toolbarBar').hidden = isHabits;
+
+      if (isHabits) {
+        renderHabitsView(container);
+        return;
+      }
 
       // 1. TODAY VIEW
       if (state.activeTab === 'today') {
         const todayTasks = sortTasks(state.tasks.filter(t => isTaskInToday(t) && matchesToolbarFilters(t)));
+        const todayRepeating = todayTasks.filter(isRepeating);
+        const todayOneOff = todayTasks.filter(t => !isRepeating(t));
+        const todayRowsHtml = list => list.map(t => renderTaskRow(t, { showContext: true, inTodayView: true })).join('');
+        const todayBody = todayRepeating.length > 0
+          ? renderSectionBlock('&#8635; Repeating', todayRepeating.length, `<div class="list-block"><div class="task-list">${todayRowsHtml(todayRepeating)}</div></div>`)
+            + (todayOneOff.length > 0
+              ? renderSectionBlock('Tasks', todayOneOff.length, `<div class="list-block"><div class="task-list">${todayRowsHtml(todayOneOff)}</div></div>`)
+              : '')
+          : `<div class="list-block"><div class="task-list">${todayRowsHtml(todayOneOff)}</div></div>`;
         if (todayTasks.length === 0) {
           container.innerHTML = `
             <div class="empty-state">
               <h3>Nothing in Today</h3>
-              <p>Tasks due today or pinned via <strong>+ Today</strong> from any group or list stay here until you finish or remove them.</p>
+              <p>Scheduled repeating tasks appear here automatically on their days. One-off tasks that are due, overdue, or pinned via <strong>+ Today</strong> also stay here until completed or day's end.</p>
               <button class="btn btn-solid" id="emptyNewTaskBtn">+ Add Task for Today</button>
             </div>
           `;
@@ -1854,26 +3830,22 @@ function doPost(e) {
           <div class="view-header">
             <div>
               <div class="view-title">Today's Focus</div>
-              <div class="view-subtitle">Pinned tasks &amp; tasks due today or overdue</div>
+              <div class="view-subtitle">Pinned, due today, overdue &amp; scheduled repeating tasks</div>
             </div>
             <span class="list-count">${todayTasks.length} task${todayTasks.length === 1 ? '' : 's'}</span>
           </div>
-          <div class="list-block">
-            <div class="task-list">
-              ${todayTasks.map(t => renderTaskRow(t, { showContext: true })).join('')}
-            </div>
-          </div>
+          ${todayBody}
         `;
         return;
       }
 
-      // 2. ALL TASKS VIEW (Grouped by Group -> List, with General section)
+      // 2. ALL TASKS VIEW
       if (state.activeTab === 'all') {
-        const activeTasks = state.tasks.filter(t => t.completed !== 'yes' && matchesToolbarFilters(t));
+        const activeTasks = state.tasks.filter(t => isTaskActive(t) && matchesToolbarFilters(t));
         if (activeTasks.length === 0) {
           container.innerHTML = `
             <div class="empty-state">
-              <h3>No active tasks</h3>
+              <h3>${state.filter === 'repeating' ? 'No repeating tasks' : 'No active tasks'}</h3>
               <p>Create your first task and assign a group (like Personal, University, or Job) or leave it ungrouped for General.</p>
               <button class="btn btn-solid" id="emptyNewTaskBtn">+ Create Task</button>
             </div>
@@ -1882,21 +3854,22 @@ function doPost(e) {
           return;
         }
 
+        const repeatingAll = activeTasks.filter(isRepeating);
         const groupsMap = new Map();
-        activeTasks.forEach(t => {
+        activeTasks.filter(t => !isRepeating(t)).forEach(t => {
           const grpKey = (t.group_name || '').trim() || 'General';
           if (!groupsMap.has(grpKey)) groupsMap.set(grpKey, []);
           groupsMap.get(grpKey).push(t);
         });
 
-        // Sort groups: named groups alphabetically, General section at the top (or bottom—let's put General first so ungrouped/listless tasks are immediately visible)
         const groupNames = Array.from(groupsMap.keys()).sort((a, b) => {
           if (a === 'General') return -1;
           if (b === 'General') return 1;
           return a.localeCompare(b, undefined, { sensitivity: 'base' });
         });
 
-        container.innerHTML = groupNames.map(grpName => {
+        const repeatingHtml = repeatingAll.length > 0 ? renderRepeatingSection(repeatingAll, '') : '';
+        container.innerHTML = repeatingHtml + groupNames.map(grpName => {
           const grpTasks = groupsMap.get(grpName);
           const prefillGroup = grpName === 'General' ? '' : grpName;
           return `
@@ -1909,7 +3882,7 @@ function doPost(e) {
                 <button class="group-add-btn" data-add-group="${escapeHtml(prefillGroup)}">+ Add</button>
               </div>
               <div class="group-body">
-                ${renderGroupedLists(grpTasks, prefillGroup)}
+                ${renderGroupedLists(grpTasks)}
               </div>
             </section>
           `;
@@ -1921,8 +3894,10 @@ function doPost(e) {
       if (state.activeTab.startsWith('group:')) {
         const grpName = state.activeTab.slice(6);
         const grpTasks = state.tasks.filter(
-          t => t.completed !== 'yes' && (t.group_name || '').trim() === grpName && matchesToolbarFilters(t)
+          t => isTaskActive(t) && (t.group_name || '').trim() === grpName && matchesToolbarFilters(t)
         );
+        const grpRepeating = grpTasks.filter(isRepeating);
+        const grpOneOff = grpTasks.filter(t => !isRepeating(t));
 
         if (grpTasks.length === 0) {
           container.innerHTML = `
@@ -1945,23 +3920,24 @@ function doPost(e) {
             <button class="btn btn-outline" data-add-group="${escapeHtml(grpName)}">+ Add to ${escapeHtml(grpName)}</button>
           </div>
           <div style="display:flex; flex-direction:column; gap:14px;">
-            ${renderGroupedLists(grpTasks, grpName)}
+            ${grpRepeating.length > 0 ? renderRepeatingSection(grpRepeating, grpName) : ''}
+            ${renderGroupedLists(grpOneOff)}
           </div>
         `;
         return;
       }
 
-      // 4. FINISHED TAB
+      // 4. FINISHED TAB (Non-repeating tasks only)
       if (state.activeTab === 'finished') {
         const doneTasks = state.tasks
-          .filter(t => t.completed === 'yes' && matchesToolbarFilters(t))
+          .filter(t => !isRepeating(t) && t.completed === 'yes' && matchesToolbarFilters(t))
           .sort((a, b) => (b.id || '').localeCompare(a.id || ''));
 
         if (doneTasks.length === 0) {
           container.innerHTML = `
             <div class="empty-state">
               <h3>No finished tasks yet</h3>
-              <p>Completed tasks appear here so you can review or restore them anytime.</p>
+              <p>Completed one-off tasks appear here. Repeating tasks are tracked in the <strong>Habits</strong> calendar tab.</p>
             </div>
           `;
           return;
@@ -2005,6 +3981,12 @@ function doPost(e) {
        EVENT DELEGATION FOR TASK ROWS & GROUP ADD BUTTONS
        ======================================================================== */
     $('viewContainer').addEventListener('click', e => {
+      const repeatAddBtn = e.target.closest('[data-add-repeat]');
+      if (repeatAddBtn) {
+        openRepeatTaskModal(repeatAddBtn.dataset.addRepeat);
+        return;
+      }
+
       const groupAddBtn = e.target.closest('[data-add-group]');
       if (groupAddBtn) {
         openTaskModal(null, { group_name: groupAddBtn.dataset.addGroup });
@@ -2024,6 +4006,15 @@ function doPost(e) {
         toggleStar(id);
       } else if (action === 'today') {
         toggleToday(id);
+      } else if (action === 'repeat-complete') {
+        const task = state.tasks.find(t => t.id === id);
+        if (task) toggleRepeatDoneToday(task);
+      } else if (action === 'repeat-done') {
+        const task = state.tasks.find(t => t.id === id);
+        if (task) toggleSingleRepeatForDate(task, getLocalTodayStr());
+      } else if (action === 'repeat-slot') {
+        const task = state.tasks.find(t => t.id === id);
+        if (task) toggleRepeatLogEntry(task, getLocalTodayStr(), actionEl.dataset.slot);
       } else if (action === 'edit') {
         const task = state.tasks.find(t => t.id === id);
         if (task) openTaskModal(task);
@@ -2031,7 +4022,7 @@ function doPost(e) {
     });
 
     /* ========================================================================
-       CREATE / EDIT TASK MODAL
+       CREATE / EDIT TASK MODAL + REPEAT POPUP
        ======================================================================== */
     function populateGroupAndListSuggestions(selectedGroup = '') {
       const groups = new Set();
@@ -2061,6 +4052,30 @@ function doPost(e) {
       ).join('');
     }
 
+    function syncRepeatUIInTaskModal() {
+      const on = Boolean(formRepeat.enabled && formRepeat.type);
+      $('fieldRepeat').checked = on;
+      $('repeatSummaryBox').hidden = !on;
+      if (on) {
+        $('repeatSummaryText').textContent = formatRepeatSummary(formRepeat.type, formRepeat.rule);
+      }
+
+      // Repeating tasks cannot be pinned to Today: hide the box and clear it
+      $('todayToggleBox').hidden = on;
+      if (on) $('fieldToday').checked = false;
+
+      // Disable End Date when Repeat is active (avoiding OVERDUE conflicts)
+      $('fieldEndDate').disabled = on;
+      $('endDateGroup').classList.toggle('is-disabled', on);
+      $('endDateHint').textContent = on ? '(Auto)' : '';
+
+      // For Daily repeating tasks, multiple times are configured inside the Repeat popup
+      const isDaily = on && formRepeat.type === 'daily';
+      $('fieldEndTime').disabled = isDaily;
+      $('endTimeGroup').classList.toggle('is-disabled', isDaily);
+      $('endTimeHint').textContent = isDaily ? '(In Repeat)' : '';
+    }
+
     function openTaskModal(task = null, defaults = {}) {
       const isEdit = Boolean(task);
       $('taskModalTitle').textContent = isEdit ? 'Edit Task' : 'New Task';
@@ -2080,26 +4095,275 @@ function doPost(e) {
       $('fieldEndTime').value = isEdit ? task.end_time : (defaults.end_time || '');
 
       const defaultToday = isEdit
-        ? isTaskInToday(task)
+        ? (!isRepeating(task) && isTaskInToday(task))
         : (defaults.today !== undefined ? defaults.today : state.activeTab === 'today');
 
       $('fieldToday').checked = defaultToday;
       $('fieldStarred').checked = isEdit ? task.starred === 'yes' : Boolean(defaults.starred);
 
+      if (isEdit && isRepeating(task)) {
+        formRepeat = {
+          enabled: true,
+          type: String(task.repeat_type).trim().toLowerCase(),
+          rule: parseRepeatRule(task)
+        };
+      } else {
+        formRepeat = { enabled: false, type: '', rule: null };
+      }
+
       $('deleteTaskBtn').hidden = !isEdit;
+      syncRepeatUIInTaskModal();
       populateGroupAndListSuggestions(defaultGroup);
 
       $('taskModal').hidden = false;
       setTimeout(() => $('fieldTaskName').focus(), 30);
     }
 
+    // Opens the task form with Repeat already ticked (used by the "+ Repeat" buttons)
+    function openRepeatTaskModal(groupName = '') {
+      openTaskModal(null, { group_name: groupName, today: false });
+      setTimeout(() => {
+        const cb = $('fieldRepeat');
+        cb.checked = true;
+        cb.dispatchEvent(new Event('change'));
+      }, 50);
+    }
+
     function closeTaskModal() {
       $('taskModal').hidden = true;
     }
 
-    $('fieldGroupName').addEventListener('input', e => {
-      populateGroupAndListSuggestions(e.target.value);
+    /* Repeat popup logic */
+    function initRepeatPopupStaticControls() {
+      $('repeatWeeklyGrid').innerHTML = WEEKDAYS_ISO.map(w =>
+        `<button type="button" class="day-pill" data-wday="${w.iso}">${w.short}</button>`
+      ).join('');
+
+      let mHtml = '';
+      for (let d = 1; d <= 31; d++) {
+        mHtml += `<button type="button" class="day-pill" data-mday="${d}">${d}</button>`;
+      }
+      $('repeatMonthlyGrid').innerHTML = mHtml;
+
+      $('repeatYearlyMonth').innerHTML = MONTH_NAMES_FULL.map((m, idx) =>
+        `<option value="${String(idx + 1).padStart(2, '0')}">${m}</option>`
+      ).join('');
+      populateYearlyDaysSelect();
+    }
+
+    function populateYearlyDaysSelect() {
+      const mIdx = Math.max(0, Number($('repeatYearlyMonth').value) - 1);
+      const maxD = MAX_DAYS_IN_MONTH_PICKER[mIdx] || 31;
+      const curVal = Number($('repeatYearlyDay').value) || 1;
+      let html = '';
+      for (let d = 1; d <= maxD; d++) {
+        html += `<option value="${String(d).padStart(2, '0')}">${d}</option>`;
+      }
+      $('repeatYearlyDay').innerHTML = html;
+      $('repeatYearlyDay').value = String(Math.min(curVal, maxD)).padStart(2, '0');
+    }
+
+    function getDraftRuleObject() {
+      if (repeatDraft.type === 'daily') return { times: [...repeatDraft.times].sort() };
+      if (repeatDraft.type === 'weekly') return { days: [...repeatDraft.weeklyDays].sort((a, b) => a - b) };
+      if (repeatDraft.type === 'monthly') return { days: [...repeatDraft.monthlyDays].sort((a, b) => a - b) };
+      if (repeatDraft.type === 'yearly') return { dates: [...repeatDraft.yearlyDates].sort() };
+      return {};
+    }
+
+    function renderRepeatPopup() {
+      const t = repeatDraft.type;
+      document.querySelectorAll('#repeatFreqTabs .seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.freq === t);
+      });
+
+      $('repeatPanelDaily').hidden = t !== 'daily';
+      $('repeatPanelWeekly').hidden = t !== 'weekly';
+      $('repeatPanelMonthly').hidden = t !== 'monthly';
+      $('repeatPanelYearly').hidden = t !== 'yearly';
+
+      // Daily chips
+      $('repeatDailyTimesList').innerHTML = repeatDraft.times.length === 0
+        ? `<span class="form-hint">No specific times added — triggers once daily anytime.</span>`
+        : [...repeatDraft.times].sort().map(tm =>
+            `<button type="button" class="removable-chip" data-remove-time="${escapeHtml(tm)}"><span>${escapeHtml(tm)}</span><span>&times;</span></button>`
+          ).join('');
+
+      // Weekly grid
+      document.querySelectorAll('#repeatWeeklyGrid .day-pill').forEach(btn => {
+        btn.classList.toggle('active', repeatDraft.weeklyDays.includes(Number(btn.dataset.wday)));
+      });
+
+      // Monthly grid
+      document.querySelectorAll('#repeatMonthlyGrid .day-pill').forEach(btn => {
+        btn.classList.toggle('active', repeatDraft.monthlyDays.includes(Number(btn.dataset.mday)));
+      });
+
+      // Yearly chips
+      $('repeatYearlyDatesList').innerHTML = repeatDraft.yearlyDates.length === 0
+        ? `<span class="form-hint">No yearly dates added yet.</span>`
+        : [...repeatDraft.yearlyDates].sort().map(dt =>
+            `<button type="button" class="removable-chip" data-remove-ydate="${escapeHtml(dt)}"><span>${escapeHtml(formatYearlyChip(dt))}</span><span>&times;</span></button>`
+          ).join('');
+
+      const preview = formatRepeatSummary(t, getDraftRuleObject());
+      $('repeatLivePreview').textContent = `Preview: ${preview}`;
+    }
+
+    function openRepeatModal(fromToggle = false) {
+      repeatOpenedFromToggle = fromToggle;
+      const curType = formRepeat.enabled && formRepeat.type ? formRepeat.type : 'daily';
+      const curRule = formRepeat.enabled && formRepeat.rule ? formRepeat.rule : {};
+
+      repeatDraft = {
+        type: curType,
+        times: curType === 'daily' && Array.isArray(curRule.times) ? [...curRule.times] : [],
+        weeklyDays: curType === 'weekly' && Array.isArray(curRule.days) ? curRule.days.map(Number) : [],
+        monthlyDays: curType === 'monthly' && Array.isArray(curRule.days) ? curRule.days.map(Number) : [],
+        yearlyDates: curType === 'yearly' && Array.isArray(curRule.dates) ? [...curRule.dates] : []
+      };
+
+      // Pre-select today's weekday/day/month when switching fresh
+      const todayIso = getIsoWeekday(getLocalTodayStr());
+      const todayParts = parseYmd(getLocalTodayStr());
+      if (repeatDraft.type === 'weekly' && repeatDraft.weeklyDays.length === 0) {
+        repeatDraft.weeklyDays = [todayIso];
+      }
+      if (repeatDraft.type === 'monthly' && repeatDraft.monthlyDays.length === 0) {
+        repeatDraft.monthlyDays = [todayParts.d];
+      }
+      $('repeatYearlyMonth').value = String(todayParts.m).padStart(2, '0');
+      populateYearlyDaysSelect();
+      $('repeatYearlyDay').value = String(todayParts.d).padStart(2, '0');
+
+      renderRepeatPopup();
+      $('repeatModal').hidden = false;
+    }
+
+    function closeRepeatModal(cancelled = true) {
+      $('repeatModal').hidden = true;
+      if (cancelled && repeatOpenedFromToggle && (!formRepeat.enabled || !formRepeat.type)) {
+        formRepeat = { enabled: false, type: '', rule: null };
+        syncRepeatUIInTaskModal();
+      }
+      repeatOpenedFromToggle = false;
+    }
+
+    $('fieldRepeat').addEventListener('change', e => {
+      if (e.target.checked) {
+        openRepeatModal(true);
+      } else {
+        formRepeat = { enabled: false, type: '', rule: null };
+        syncRepeatUIInTaskModal();
+      }
     });
+
+    $('editRepeatBtn').addEventListener('click', () => openRepeatModal(false));
+
+    document.querySelectorAll('#repeatFreqTabs .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        repeatDraft.type = btn.dataset.freq;
+        renderRepeatPopup();
+      });
+    });
+
+    $('addDailyTimeBtn').addEventListener('click', () => {
+      const val = ($('repeatDailyTimeInput').value || '').trim();
+      if (!/^\d{2}:\d{2}$/.test(val)) {
+        showToast('Pick a valid time');
+        return;
+      }
+      if (!repeatDraft.times.includes(val)) {
+        repeatDraft.times.push(val);
+        repeatDraft.times.sort();
+      }
+      renderRepeatPopup();
+    });
+
+    $('repeatDailyTimesList').addEventListener('click', e => {
+      const chip = e.target.closest('[data-remove-time]');
+      if (!chip) return;
+      repeatDraft.times = repeatDraft.times.filter(t => t !== chip.dataset.removeTime);
+      renderRepeatPopup();
+    });
+
+    $('repeatWeeklyGrid').addEventListener('click', e => {
+      const btn = e.target.closest('[data-wday]');
+      if (!btn) return;
+      const iso = Number(btn.dataset.wday);
+      if (repeatDraft.weeklyDays.includes(iso)) {
+        repeatDraft.weeklyDays = repeatDraft.weeklyDays.filter(d => d !== iso);
+      } else {
+        repeatDraft.weeklyDays.push(iso);
+      }
+      renderRepeatPopup();
+    });
+
+    $('weeklyPresetWeekdays').addEventListener('click', () => { repeatDraft.weeklyDays = [1, 2, 3, 4, 5]; renderRepeatPopup(); });
+    $('weeklyPresetWeekends').addEventListener('click', () => { repeatDraft.weeklyDays = [6, 7]; renderRepeatPopup(); });
+    $('weeklyPresetAll').addEventListener('click', () => { repeatDraft.weeklyDays = [1, 2, 3, 4, 5, 6, 7]; renderRepeatPopup(); });
+
+    $('repeatMonthlyGrid').addEventListener('click', e => {
+      const btn = e.target.closest('[data-mday]');
+      if (!btn) return;
+      const day = Number(btn.dataset.mday);
+      if (repeatDraft.monthlyDays.includes(day)) {
+        repeatDraft.monthlyDays = repeatDraft.monthlyDays.filter(d => d !== day);
+      } else {
+        repeatDraft.monthlyDays.push(day);
+      }
+      renderRepeatPopup();
+    });
+
+    $('monthlyClearBtn').addEventListener('click', () => { repeatDraft.monthlyDays = []; renderRepeatPopup(); });
+
+    $('repeatYearlyMonth').addEventListener('change', populateYearlyDaysSelect);
+
+    $('addYearlyDateBtn').addEventListener('click', () => {
+      const mm = $('repeatYearlyMonth').value;
+      const dd = $('repeatYearlyDay').value;
+      const key = `${mm}-${dd}`;
+      if (!repeatDraft.yearlyDates.includes(key)) {
+        repeatDraft.yearlyDates.push(key);
+        repeatDraft.yearlyDates.sort();
+      }
+      renderRepeatPopup();
+    });
+
+    $('repeatYearlyDatesList').addEventListener('click', e => {
+      const chip = e.target.closest('[data-remove-ydate]');
+      if (!chip) return;
+      repeatDraft.yearlyDates = repeatDraft.yearlyDates.filter(d => d !== chip.dataset.removeYdate);
+      renderRepeatPopup();
+    });
+
+    $('saveRepeatModalBtn').addEventListener('click', () => {
+      const t = repeatDraft.type;
+      if (t === 'weekly' && repeatDraft.weeklyDays.length === 0) {
+        showToast('Select at least one weekday');
+        return;
+      }
+      if (t === 'monthly' && repeatDraft.monthlyDays.length === 0) {
+        showToast('Select at least one day of the month');
+        return;
+      }
+      if (t === 'yearly' && repeatDraft.yearlyDates.length === 0) {
+        showToast('Add at least one yearly date');
+        return;
+      }
+      formRepeat = { enabled: true, type: t, rule: getDraftRuleObject() };
+      syncRepeatUIInTaskModal();
+      closeRepeatModal(false);
+    });
+
+    $('closeRepeatModalBtn').addEventListener('click', () => closeRepeatModal(true));
+    $('cancelRepeatModalBtn').addEventListener('click', () => closeRepeatModal(true));
+    $('repeatModal').addEventListener('click', e => {
+      if (e.target === $('repeatModal')) closeRepeatModal(true);
+    });
+
+    /* Task modal events */
+    $('fieldGroupName').addEventListener('input', e => populateGroupAndListSuggestions(e.target.value));
 
     $('groupChips').addEventListener('click', e => {
       const btn = e.target.closest('[data-pick-group]');
@@ -2117,15 +4381,20 @@ function doPost(e) {
     $('taskForm').addEventListener('submit', e => {
       e.preventDefault();
       const id = $('fieldId').value;
+      const repeating = Boolean(formRepeat.enabled && formRepeat.type);
+      const todayStr = getLocalTodayStr();
+
       const payload = {
         task_name: $('fieldTaskName').value,
         task_description: $('fieldDescription').value,
         group_name: $('fieldGroupName').value,
         list_name: $('fieldListName').value,
-        end_date: $('fieldEndDate').value,
-        end_time: $('fieldEndTime').value,
+        end_date: repeating ? '' : $('fieldEndDate').value,
+        end_time: (repeating && formRepeat.type === 'daily') ? '' : $('fieldEndTime').value,
         today: $('fieldToday').checked,
-        starred: $('fieldStarred').checked
+        starred: $('fieldStarred').checked,
+        repeat_type: repeating ? formRepeat.type : '',
+        repeat_rule: repeating ? (formRepeat.rule || {}) : null
       };
 
       if (!payload.task_name.trim()) return;
@@ -2133,8 +4402,10 @@ function doPost(e) {
       if (id) {
         const existing = state.tasks.find(t => t.id === id);
         if (existing) {
-          if (payload.today) removeDismissedToday(id);
-          else if (existing.end_date && existing.end_date <= getLocalTodayStr()) addDismissedToday(id);
+          if (!repeating) {
+            if (payload.today) removeDismissedToday(id);
+            else if (existing.end_date && existing.end_date <= todayStr) addDismissedToday(id);
+          }
 
           updateTask(id, {
             task_name: payload.task_name.trim(),
@@ -2143,8 +4414,11 @@ function doPost(e) {
             list_name: payload.list_name.trim(),
             end_date: payload.end_date.trim(),
             end_time: payload.end_time.trim(),
-            today: payload.today ? 'yes' : 'no',
-            starred: payload.starred ? 'yes' : 'no'
+            today: (!repeating && payload.today) ? 'yes' : 'no',
+            starred: payload.starred ? 'yes' : 'no',
+            completed: repeating ? 'no' : existing.completed,
+            repeat_type: payload.repeat_type,
+            repeat_rule: repeating ? JSON.stringify(payload.repeat_rule) : ''
           });
           showToast('Task updated');
         }
@@ -2158,7 +4432,11 @@ function doPost(e) {
     $('deleteTaskBtn').addEventListener('click', () => {
       const id = $('fieldId').value;
       if (!id) return;
-      if (!confirm('Delete this task permanently?')) return;
+      const task = state.tasks.find(t => t.id === id);
+      const msg = task && isRepeating(task)
+        ? 'Delete this repeating task? Its completion history will stay visible in the Habits tab.'
+        : 'Delete this task permanently?';
+      if (!confirm(msg)) return;
       deleteTask(id);
       closeTaskModal();
     });
@@ -2176,7 +4454,7 @@ function doPost(e) {
       $('appsScriptBox').value = GOOGLE_APPS_SCRIPT_CODE;
       $('webAppUrlInput').value = state.apiUrl;
       $('disconnectSheetBtn').hidden = !state.apiUrl;
-      $('localStatsLabel').textContent = `${state.tasks.length} cached tasks | ${state.queue.length} queued`;
+      $('localStatsLabel').textContent = `${state.tasks.length} tasks | ${state.repeatLogs.length} habit logs | ${state.queue.length} queued`;
       $('settingsModal').hidden = false;
     }
 
@@ -2202,7 +4480,7 @@ function doPost(e) {
         return;
       }
       state.apiUrl = url;
-      localStorage.setItem(STORAGE_KEYS.URL, url);
+      safeSetItem(STORAGE_KEYS.URL, url);
       closeSettingsModal();
       await pullFromSheet(false);
     });
@@ -2210,14 +4488,14 @@ function doPost(e) {
     $('disconnectSheetBtn').addEventListener('click', () => {
       if (!confirm('Disconnect Google Sheet URL from this browser? Local cached tasks will remain.')) return;
       state.apiUrl = '';
-      localStorage.removeItem(STORAGE_KEYS.URL);
+      safeRemoveItem(STORAGE_KEYS.URL);
       closeSettingsModal();
       updateSyncUI();
       showToast('Disconnected');
     });
 
     $('exportJsonBtn').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(state.tasks, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ tasks: state.tasks, repeatLogs: state.repeatLogs }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = `tasks-backup-${getLocalTodayStr()}.json`;
@@ -2266,21 +4544,22 @@ function doPost(e) {
 
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
-        if (!$('taskModal').hidden) closeTaskModal();
-        if (!$('settingsModal').hidden) closeSettingsModal();
+        if (!$('repeatModal').hidden) closeRepeatModal(true);
+        else if (!$('taskModal').hidden) closeTaskModal();
+        else if (!$('settingsModal').hidden) closeSettingsModal();
         return;
       }
 
       const tag = (e.target.tagName || '').toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
-      if (!$('taskModal').hidden || !$('settingsModal').hidden) return;
+      if (!$('repeatModal').hidden || !$('taskModal').hidden || !$('settingsModal').hidden) return;
 
       if (e.key === 'n' || e.key === 'N') {
         e.preventDefault();
         openTaskModal();
       } else if (e.key === '/') {
         e.preventDefault();
-        $('searchInput').focus();
+        if (state.activeTab !== 'habits') $('searchInput').focus();
       }
     });
 
@@ -2292,6 +4571,7 @@ function doPost(e) {
     /* ========================================================================
        INIT
        ======================================================================== */
+    initRepeatPopupStaticControls();
     renderApp();
     if (state.apiUrl) {
       pullFromSheet(true);
