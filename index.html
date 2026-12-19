@@ -1934,6 +1934,45 @@ function normalizeOp(op) {
   return Object.assign({}, op, { task: task });
 }
 
+const CAL_DIRTY_KEY = 'calendarDirty';
+
+function markCalendarDirty() {
+  PropertiesService.getScriptProperties().setProperty(CAL_DIRTY_KEY, '1');
+}
+
+function taskIdExists(sheet, id) {
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2) return false;
+  const ids = sheet.getRange(2, 1, lastRow - 1, 1).getDisplayValues();
+  for (let r = 0; r < ids.length; r++) {
+    if (ids[r][0] === String(id)) return true;
+  }
+  return false;
+}
+
+// Runs from a time-driven trigger (see installCalendarTrigger). Syncs only when a save changed tasks.
+function runCalendarSyncIfDirty() {
+  const props = PropertiesService.getScriptProperties();
+  if (props.getProperty(CAL_DIRTY_KEY) !== '1') return;
+  props.deleteProperty(CAL_DIRTY_KEY);
+  try {
+    syncTasksToCalendar();
+  } catch (err) {
+    console.error('Calendar sync failed, will retry on next run:', err);
+    markCalendarDirty();
+  }
+}
+
+// Run ONCE from the editor (select installCalendarTrigger, then Run) to schedule calendar sync every 5 minutes.
+// It also marks the calendar dirty so the first run syncs everything.
+function installCalendarTrigger() {
+  ScriptApp.getProjectTriggers().forEach(function(t) {
+    if (t.getHandlerFunction() === 'runCalendarSyncIfDirty') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('runCalendarSyncIfDirty').timeBased().everyMinutes(5).create();
+  markCalendarDirty();
+}
+
 function jsonResponse(payload) {
   return ContentService
     .createTextOutput(JSON.stringify(payload))
@@ -1941,8 +1980,7 @@ function jsonResponse(payload) {
 }
 
 function doGet(e) {
-  const lock = LockService.getScriptLock();
-  lock.waitLock(15000);
+  // Reads take no lock, so they never wait behind a save
   try {
     const sheet = getOrCreateSheet();
     const logSheet = getOrCreateRepeatLogsSheet();
@@ -1951,14 +1989,12 @@ function doGet(e) {
     return jsonResponse({ status: 'ok', tasks: tasks, repeatLogs: repeatLogs });
   } catch (err) {
     return jsonResponse({ status: 'error', message: String(err) });
-  } finally {
-    lock.releaseLock();
   }
 }
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
-  lock.waitLock(15000);
+  lock.waitLock(30000); // Saves are short now (no calendar work), so waiting for another save is fine
   try {
     const sheet = getOrCreateSheet();
     const logSheet = getOrCreateRepeatLogsSheet();
@@ -1974,6 +2010,8 @@ function doPost(e) {
       if (!op || !op.action) continue;
 
       if (op.action === 'create' && op.task) {
+        // Retries of an already-saved create must not add a second copy of the task
+        if (taskIdExists(sheet, op.task.id)) continue;
         const nextRow = sheet.getLastRow() + 1;
         const range = sheet.getRange(nextRow, 1, 1, HEADERS.length);
         range.setNumberFormat('@');
@@ -2066,13 +2104,8 @@ function doPost(e) {
     const tasks = readAllTasks(sheet);
     const repeatLogs = readAllRepeatLogs(logSheet);
 
-    if (tasksChanged) {
-      try {
-        syncTasksToCalendar(tasks);
-      } catch (calErr) {
-        console.error('Calendar sync warning:', calErr);
-      }
-    }
+    // Calendar work is deferred to the timer below so the save returns immediately
+    if (tasksChanged) markCalendarDirty();
 
     return jsonResponse({ status: 'ok', tasks: tasks, repeatLogs: repeatLogs });
   } catch (err) {
@@ -2397,7 +2430,8 @@ function syncTasksToCalendar(optionalTasks) {
     }
     applyRemindersAndTags(created, item.tid, item.slotKey, item.sig, item.parsed.isAllDay);
   });
-}`;
+}
+`;
 
     /* ========================================================================
        CONSTANTS & HELPERS
@@ -2833,6 +2867,13 @@ function syncTasksToCalendar(optionalTasks) {
       } catch (err) {
         console.error('Sync error:', err);
         state.syncState = 'error';
+        // Retry automatically so queued changes don't wait for a manual sync
+        if (!state.retryTimer) {
+          state.retryTimer = setTimeout(() => {
+            state.retryTimer = null;
+            flushQueue();
+          }, 20000);
+        }
       } finally {
         state.isFlushing = false;
         updateSyncUI();
