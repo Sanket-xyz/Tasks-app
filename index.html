@@ -1489,15 +1489,20 @@
     }
 
     /* BOARDS: sections sit in one column on phones, two on wide screens -------- */
+    /* Columns, not a grid: each column fills from the top, so a short section
+       never leaves a hole beside a tall one. Sections stay whole (break-inside). */
     .board {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 14px;
-      align-items: start;
+      display: block;
+      columns: 1;
+      column-gap: 18px;
+      column-fill: balance;
     }
 
-    .board > .group-section {
-      margin-bottom: 0;
+    .board > *,
+    .subgroups > * {
+      display: block;
+      break-inside: avoid;
+      margin: 0 0 14px;
     }
 
     /* HABIT TRACKER: calendar beside the day detail on wide screens ---------- */
@@ -1618,10 +1623,10 @@
         z-index: 28;
         display: grid;
         grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 2px;
+        gap: 8px;
         width: min(calc(100% - 24px), 360px);
-        height: 64px;
-        padding: 6px;
+        height: 74px;
+        padding: 8px;
         background: var(--surface);
         border: 1px solid var(--border);
         border-radius: 22px;
@@ -1644,10 +1649,9 @@
     }
 
     /* TABLETS IN PORTRAIT: two boards side by side, still bottom bar ---------- */
-    @media (min-width: 700px) and (max-width: 899px) {
+    @media (min-width: 700px) {
       .board {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px;
+        columns: 2;
       }
     }
 
@@ -1773,11 +1777,6 @@
         font-size: 22px;
       }
 
-      .board {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px;
-      }
-
       .task-row {
         padding: 14px 16px;
       }
@@ -1879,7 +1878,8 @@
   <style id="polish">
     html, body {
       background:
-        radial-gradient(900px 500px at 0% -10%, rgba(140, 156, 255, 0.07), transparent 60%),
+        radial-gradient(900px 520px at 0% -12%, rgba(140, 156, 255, 0.13), transparent 62%),
+        radial-gradient(700px 420px at 100% 110%, rgba(140, 156, 255, 0.07), transparent 60%),
         var(--bg);
     }
 
@@ -2059,6 +2059,154 @@
         white-space: nowrap;
         flex-shrink: 0;
       }
+    }
+
+    /* More depth and light (v9) */
+    .group-section,
+    .calendar-card,
+    .habit-controls-card,
+    .day-detail-card,
+    .setup-banner,
+    .stat-card {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 1px 2px rgba(0, 0, 0, 0.4),
+        0 16px 34px -18px rgba(0, 0, 0, 0.95);
+    }
+
+    .list-block {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.04),
+        0 1px 2px rgba(0, 0, 0, 0.35),
+        0 10px 22px -14px rgba(0, 0, 0, 0.9);
+    }
+
+    .bottom-nav {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 24px 46px -10px rgba(0, 0, 0, 0.75),
+        0 6px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    .fab {
+      background: linear-gradient(180deg, #a6b2ff 0%, #7e8ffc 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 10px 24px -8px rgba(140, 156, 255, 0.85);
+    }
+
+    .btn-primary-top {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        0 10px 22px -10px rgba(140, 156, 255, 0.8);
+    }
+
+    .modal-card {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 30px 70px rgba(0, 0, 0, 0.65);
+    }
+
+    .toast {
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    @media (hover: hover) {
+      .list-block:hover {
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.05),
+          0 4px 10px rgba(0, 0, 0, 0.45),
+          0 18px 34px -14px rgba(0, 0, 0, 0.95);
+      }
+    }
+
+    /* Lists: each subgroup box takes a faint tint of its list's colour */
+    .tint-lists .list-block {
+      border-color: hsl(var(--gh) 55% 68% / 0.32);
+      background:
+        linear-gradient(180deg, hsl(var(--gh) 70% 70% / 0.09), hsl(var(--gh) 70% 70% / 0.02)),
+        var(--surface);
+    }
+
+    .tint-lists .list-header {
+      background: hsl(var(--gh) 70% 70% / 0.1);
+      border-bottom-color: hsl(var(--gh) 55% 68% / 0.22);
+    }
+
+    .tint-lists .list-title {
+      color: hsl(var(--gh) 75% 84%);
+    }
+
+    /* Subgroups wrapper only scopes the tint; its boxes stay direct grid items */
+    .subgroups {
+      display: contents;
+    }
+
+    /* Every task row carries its list colour as a thin stripe */
+    .task-row.has-gh {
+      box-shadow: inset 3px 0 0 hsl(var(--gh) 70% 70%);
+    }
+
+    /* The list name tag in each row takes the same colour */
+    .meta-tag.group-tag.has-gh {
+      background: hsl(var(--gh) 70% 70% / 0.14);
+      border: 1px solid hsl(var(--gh) 60% 70% / 0.28);
+      color: hsl(var(--gh) 75% 84%);
+    }
+
+    /* All view: group sections get the same tint in their header and border */
+    .group-section.has-gh {
+      border-color: hsl(var(--gh) 55% 68% / 0.3);
+    }
+
+    .group-section.has-gh .group-header {
+      background: hsl(var(--gh) 70% 70% / 0.08);
+    }
+
+    .group-section.has-gh .group-title {
+      color: hsl(var(--gh) 75% 84%);
+    }
+
+    .group-section.has-gh .group-badge {
+      background: hsl(var(--gh) 70% 70% / 0.16);
+      color: hsl(var(--gh) 75% 84%);
+    }
+
+    /* Habit tracker: the selected task's card uses its list colour */
+    .habit-controls-card.has-gh {
+      border-color: hsl(var(--gh) 55% 68% / 0.3);
+      background:
+        linear-gradient(180deg, hsl(var(--gh) 70% 70% / 0.08), hsl(var(--gh) 70% 70% / 0.02)),
+        var(--surface);
+    }
+
+    /* Light shadows on controls (v10) */
+    .btn,
+    .pill-btn,
+    .icon-btn,
+    .action-chip,
+    .sync-pill,
+    .slot-chip,
+    .group-add-btn {
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 10px -6px rgba(0, 0, 0, 0.7);
+    }
+
+    .check-btn {
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    }
+
+    .tab-btn.active,
+    .bnav-btn.active {
+      box-shadow: 0 4px 12px -8px rgba(140, 156, 255, 0.6);
+    }
+
+    .search-input,
+    .habit-select {
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    .cal-cell {
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -3523,6 +3671,7 @@ function syncTasksToCalendar(optionalTasks) {
     }
 
     function getDynamicGroups() {
+      ensureGroupHues();
       const set = new Set();
       state.tasks.forEach(t => {
         if (isTaskActive(t) && t.group_name && t.group_name.trim()) {
@@ -3770,11 +3919,81 @@ function syncTasksToCalendar(optionalTasks) {
       renderApp();
     }
 
-    // Stable colour per list name, so each list keeps its dot everywhere
-    function groupHue(name) {
+    /* ----- List colours -------------------------------------------------------
+       Each list has a hue (0-359). Lists that already existed keep the colour
+       they had (seeded once from their name). A list created later gets a random
+       hue, chosen to sit apart from the other lists' hues. Saved in this browser. */
+    const GROUP_HUES_KEY = 'tasks_group_hues_v1';
+    let groupHueMap = null;
+
+    function hashHue(name) {
       let h = 0;
       for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) % 360;
-      return `hsl(${h} 70% 70%)`;
+      return h;
+    }
+
+    function hueDistance(a, b) {
+      const d = Math.abs(a - b) % 360;
+      return Math.min(d, 360 - d);
+    }
+
+    function pickRandomHue(used) {
+      // Try several random hues and keep the one furthest from the used ones
+      let best = Math.floor(Math.random() * 360);
+      let bestGap = -1;
+      for (let i = 0; i < 12; i++) {
+        const cand = Math.floor(Math.random() * 360);
+        const gap = used.length ? Math.min(...used.map(u => hueDistance(cand, u))) : 180;
+        if (gap > bestGap) { best = cand; bestGap = gap; }
+      }
+      return best;
+    }
+
+    function saveGroupHues() {
+      try { localStorage.setItem(GROUP_HUES_KEY, JSON.stringify(groupHueMap)); } catch (e) {}
+    }
+
+    function ensureGroupHues() {
+      if (!groupHueMap) {
+        try { groupHueMap = JSON.parse(localStorage.getItem(GROUP_HUES_KEY) || 'null'); } catch (e) { groupHueMap = null; }
+        if (!groupHueMap) {
+          // First run: keep today's colours for the lists that already exist
+          groupHueMap = {};
+          state.tasks.forEach(t => {
+            const g = (t.group_name || '').trim();
+            if (g) groupHueMap[g] = hashHue(g);
+          });
+          saveGroupHues();
+        }
+      }
+      let changed = false;
+      state.tasks.forEach(t => {
+        const g = (t.group_name || '').trim();
+        if (g && typeof groupHueMap[g] !== 'number') {
+          groupHueMap[g] = pickRandomHue(Object.values(groupHueMap));
+          changed = true;
+        }
+      });
+      if (changed) saveGroupHues();
+    }
+
+    function getGroupHue(name) {
+      ensureGroupHues();
+      return typeof groupHueMap[name] === 'number' ? groupHueMap[name] : hashHue(name);
+    }
+
+    function groupColor(name) {
+      return `hsl(${getGroupHue(name)} 70% 70%)`;
+    }
+
+    // Tint helpers: add the list colour to any element. Empty when there is no list.
+    function tintClass(groupName) {
+      return (groupName || '').trim() ? 'has-gh' : '';
+    }
+
+    function tintStyle(groupName) {
+      const g = (groupName || '').trim();
+      return g ? `style="--gh:${getGroupHue(g)}"` : '';
     }
 
     function renderTabs() {
@@ -3811,7 +4030,7 @@ function syncTasksToCalendar(optionalTasks) {
           const count = state.tasks.filter(t => isTaskActive(t) && (t.group_name || '').trim() === g).length;
           return `
             <button class="tab-btn ${state.activeTab === tabId ? 'active' : ''}" data-tab="${escapeHtml(tabId)}">
-              <span class="tab-dot" style="--dot:${groupHue(g)}" aria-hidden="true"></span>
+              <span class="tab-dot" style="--dot:${groupColor(g)}" aria-hidden="true"></span>
               <span class="tab-name">${escapeHtml(g)}</span>
               <span class="tab-count">${count}</span>
             </button>
@@ -3881,7 +4100,7 @@ function syncTasksToCalendar(optionalTasks) {
         const grp = (task.group_name || '').trim() || 'General';
         const lst = (task.list_name || '').trim();
         const path = lst ? `${grp} / ${lst}` : grp;
-        badges.push(`<span class="meta-tag">${escapeHtml(path)}</span>`);
+        badges.push(`<span class="meta-tag group-tag ${tintClass(task.group_name)}" ${tintStyle(task.group_name)}>${escapeHtml(path)}</span>`);
       }
 
       // Daily multi-time slot buttons
@@ -3941,7 +4160,7 @@ function syncTasksToCalendar(optionalTasks) {
       }
 
       return `
-        <div class="task-row ${isCompleted ? 'is-completed' : ''}" data-id="${escapeHtml(task.id)}">
+        <div class="task-row ${isCompleted ? 'is-completed' : ''} ${tintClass(task.group_name)}" ${tintStyle(task.group_name)} data-id="${escapeHtml(task.id)}">
           ${leftControlHtml}
 
           <div class="task-main" data-action="edit" data-id="${escapeHtml(task.id)}">
@@ -4319,7 +4538,7 @@ function syncTasksToCalendar(optionalTasks) {
 
         <div class="habit-layout">
         <div class="habit-main">
-        <div class="habit-controls-card">
+        <div class="habit-controls-card ${tintClass(selected.group)}" ${tintStyle(selected.group)}>
           <div class="habit-select-row">
             <select id="habitTaskSelect" class="habit-select" aria-label="Select repeating task">
               ${optionsHtml}
@@ -4523,7 +4742,7 @@ function syncTasksToCalendar(optionalTasks) {
           const grpTasks = groupsMap.get(grpName);
           const prefillGroup = grpName === 'General' ? '' : grpName;
           return `
-            <section class="group-section">
+            <section class="group-section tint-lists ${tintClass(prefillGroup)}" ${tintStyle(prefillGroup)}>
               <div class="group-header">
                 <div class="group-header-left">
                   <h2 class="group-title">${escapeHtml(grpName)}</h2>
@@ -4569,9 +4788,11 @@ function syncTasksToCalendar(optionalTasks) {
             </div>
             <button class="btn btn-outline" data-add-group="${escapeHtml(grpName)}">+ Add to ${escapeHtml(grpName)}</button>
           </div>
-          <div class="board">
+          <div class="board group-board">
             ${grpRepeating.length > 0 ? renderRepeatingSection(grpRepeating, grpName) : ''}
-            ${renderGroupedLists(grpOneOff)}
+            <div class="subgroups tint-lists has-gh" style="--gh:${getGroupHue(grpName)}">
+              ${renderGroupedLists(grpOneOff)}
+            </div>
           </div>
         `;
         return;
