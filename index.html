@@ -14,26 +14,26 @@
        ========================================================================== */
     :root {
       color-scheme: dark;
-      --bg: #0b0c0e;
-      --surface: #131519;
-      --surface-2: #1b1e24;
-      --surface-hover: #20242c;
-      --fg: #eef1f6;
-      --fg-muted: #9aa4b5;
-      --fg-subtle: #6b7385;
-      --border: #262a33;
-      --border-strong: #3a404c;
-      --accent: #7c8cff;
-      --accent-soft: rgba(124, 140, 255, 0.16);
-      --success: #3ddc97;
-      --success-soft: rgba(61, 220, 151, 0.16);
-      --repeat: #b49cff;
-      --repeat-soft: rgba(180, 156, 255, 0.16);
-      --warn: #f5b84b;
-      --warn-soft: rgba(245, 184, 75, 0.16);
-      --danger: #ff7a7a;
-      --danger-soft: rgba(255, 122, 122, 0.14);
-      --on-accent: #0b0c0e;
+      --bg: #090a0d;
+      --surface: #12141a;
+      --surface-2: #1a1e26;
+      --surface-hover: #212634;
+      --fg: #f1f3f8;
+      --fg-muted: #a1aabb;
+      --fg-subtle: #6f7889;
+      --border: #252a34;
+      --border-strong: #3b4252;
+      --accent: #8c9cff;
+      --accent-soft: rgba(140, 156, 255, 0.16);
+      --success: #4ee0a4;
+      --success-soft: rgba(78, 224, 164, 0.15);
+      --repeat: #bba4ff;
+      --repeat-soft: rgba(187, 164, 255, 0.16);
+      --warn: #ffc56b;
+      --warn-soft: rgba(255, 197, 107, 0.15);
+      --danger: #ff8a8a;
+      --danger-soft: rgba(255, 138, 138, 0.14);
+      --on-accent: #0a0b12;
       --radius: 12px;
       --radius-sm: 8px;
       --radius-pill: 999px;
@@ -1609,27 +1609,37 @@
         max-width: none;
       }
 
+      /* Floating dock, narrower than the screen. Five equal slots; the + is one of them. */
       .bottom-nav {
         position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
+        left: 50%;
+        bottom: calc(10px + var(--safe-bottom));
+        transform: translateX(-50%);
         z-index: 28;
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) 84px repeat(2, minmax(0, 1fr));
-        height: calc(62px + var(--safe-bottom));
-        padding-bottom: var(--safe-bottom);
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 2px;
+        width: min(calc(100% - 24px), 360px);
+        height: 64px;
+        padding: 6px;
         background: var(--surface);
-        border-top: 1px solid var(--border);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.4);
       }
 
       .fab {
-        display: inline-flex;
-        z-index: 29;
-        right: auto;
-        left: 50%;
-        transform: translateX(-50%);
-        bottom: calc(var(--safe-bottom) + 14px);
+        display: flex;
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 0;
+        border-radius: 16px;
+        background: var(--accent);
+        color: var(--on-accent);
+        font-size: 28px;
+        line-height: 1;
+        box-shadow: 0 6px 14px -6px rgba(140, 156, 255, 0.7);
       }
     }
 
@@ -1857,7 +1867,209 @@
         display: none;
       }
     }
-    </style>
+    
+    /* ==========================================================================
+       POLISH (v7): colour, depth and light motion.
+       Motion uses transform and opacity only. Shadows stay small, because large
+       blurred shadows on many elements are what costs speed first.
+       ========================================================================== */
+
+  </style>
+  <!-- Separate block so the effects can be removed to compare speed. Delete this whole <style id="polish"> block to turn them off. -->
+  <style id="polish">
+    html, body {
+      background:
+        radial-gradient(900px 500px at 0% -10%, rgba(140, 156, 255, 0.07), transparent 60%),
+        var(--bg);
+    }
+
+    /* Depth on surfaces */
+    .group-section,
+    .calendar-card,
+    .habit-controls-card,
+    .day-detail-card,
+    .setup-banner,
+    .stat-card {
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 20px -14px rgba(0, 0, 0, 0.8);
+    }
+
+    .list-block {
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-primary-top {
+      background: linear-gradient(180deg, #a3afff 0%, #7b8bff 100%);
+      box-shadow: 0 6px 16px -6px rgba(140, 156, 255, 0.65);
+    }
+
+    .modal-card {
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .toast {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      transform: translate(-50%, 8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      transform: translate(-50%, 0);
+    }
+
+    /* Press feedback */
+    .btn-primary-top,
+    .pill-btn,
+    .icon-btn,
+    .action-chip,
+    .tab-btn,
+    .bnav-btn,
+    .fab {
+      transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary-top:active,
+    .pill-btn:active,
+    .icon-btn:active,
+    .action-chip:active,
+    .tab-btn:active,
+    .bnav-btn:active,
+    .fab:active {
+      transform: scale(0.95);
+    }
+
+    /* Hover lift only where a pointer exists (desktop) */
+    @media (hover: hover) {
+      .list-block:hover {
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4), 0 10px 24px -12px rgba(0, 0, 0, 0.8);
+      }
+    }
+
+    /* Overlays fade in and the sheet slides up when they open */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes sheetUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .modal-backdrop:not([hidden]) {
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    .modal-backdrop:not([hidden]) .modal-card {
+      animation: sheetUp 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    /* Bottom bar: the active view gets a soft tile and an accent icon */
+    .bnav-btn {
+      border-radius: 16px;
+    }
+
+    .bnav-btn svg {
+      transition: transform 0.18s ease;
+    }
+
+    .bnav-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .bnav-btn.active svg {
+      transform: translateY(-1px);
+    }
+
+    /* List names: a colour dot, a name and a count, in one consistent row */
+    .tab-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--dot);
+      flex-shrink: 0;
+    }
+
+    .tab-name {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tab-heading {
+      display: block;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--fg-subtle);
+    }
+
+    /* Tablet and phone: list chips in the top strip, aligned with the content edge */
+    @media (max-width: 899px) {
+      .tabs-scroll {
+        padding: 2px 0 12px;
+      }
+
+      .tabs-scroll .tab-btn[data-tab^="group:"] {
+        height: 34px;
+        padding: 0 12px 0 10px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--fg-muted);
+      }
+
+      .tabs-scroll .tab-btn[data-tab^="group:"].active {
+        background: var(--accent-soft);
+        border-color: rgba(140, 156, 255, 0.45);
+        color: var(--fg);
+      }
+
+      .tab-heading {
+        display: none;
+      }
+
+      /* Toast sits above the floating dock */
+      .toast {
+        bottom: calc(88px + var(--safe-bottom));
+      }
+    }
+
+    /* iPhone SE and other narrow screens: keep the header on one line */
+    @media (max-width: 400px) {
+      #syncText {
+        display: none;
+      }
+
+      .sync-pill {
+        width: 38px;
+        padding: 0;
+        justify-content: center;
+        border-radius: 50%;
+      }
+    }
+
+    /* Filter pills stay on one line and scroll sideways on small screens */
+    @media (max-width: 899px) {
+      .pill-btn {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -1938,10 +2150,10 @@
       <span>All</span>
       <span class="tab-count">0</span>
     </button>
-    <span class="bnav-gap" aria-hidden="true"></span>
+    <button id="fabNewTask" class="fab" aria-label="New Task" title="New Task">+</button>
     <button class="bnav-btn" data-tab="habits">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
-      <span>Habits</span>
+      <span>Track</span>
       <span class="tab-count">0</span>
     </button>
     <button class="bnav-btn" data-tab="finished">
@@ -1951,8 +2163,6 @@
     </button>
   </nav>
 
-  <!-- Mobile Floating Action Button -->
-  <button id="fabNewTask" class="fab" aria-label="New Task">+</button>
 
   <!-- ========================================================================
        MODAL 1: CREATE / EDIT TASK
@@ -3560,6 +3770,13 @@ function syncTasksToCalendar(optionalTasks) {
       renderApp();
     }
 
+    // Stable colour per list name, so each list keeps its dot everywhere
+    function groupHue(name) {
+      let h = 0;
+      for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) % 360;
+      return `hsl(${h} 70% 70%)`;
+    }
+
     function renderTabs() {
       const nav = $('tabsBar');
       const groups = getDynamicGroups();
@@ -3588,12 +3805,14 @@ function syncTasksToCalendar(optionalTasks) {
 
       if (groups.length > 0) {
         html += `<span class="tab-divider" aria-hidden="true"></span>`;
+        html += `<span class="tab-heading">Lists</span>`;
         html += groups.map(g => {
           const tabId = `group:${g}`;
           const count = state.tasks.filter(t => isTaskActive(t) && (t.group_name || '').trim() === g).length;
           return `
             <button class="tab-btn ${state.activeTab === tabId ? 'active' : ''}" data-tab="${escapeHtml(tabId)}">
-              <span>${escapeHtml(g)}</span>
+              <span class="tab-dot" style="--dot:${groupHue(g)}" aria-hidden="true"></span>
+              <span class="tab-name">${escapeHtml(g)}</span>
               <span class="tab-count">${count}</span>
             </button>
           `;
@@ -3607,7 +3826,7 @@ function syncTasksToCalendar(optionalTasks) {
           <span class="tab-count">${finishedCount}</span>
         </button>
         <button class="tab-btn ${state.activeTab === 'habits' ? 'active' : ''}" data-tab="habits">
-          <span>Habits</span>
+          <span>Track</span>
           <span class="tab-count">${habitsCount}</span>
         </button>
       `;
@@ -4368,7 +4587,7 @@ function syncTasksToCalendar(optionalTasks) {
           container.innerHTML = `
             <div class="empty-state">
               <h3>No finished tasks yet</h3>
-              <p>Completed one-off tasks appear here. Repeating tasks are tracked in the <strong>Habits</strong> calendar tab.</p>
+              <p>Completed one-off tasks appear here. Repeating tasks are tracked in the <strong>Track</strong> calendar tab.</p>
             </div>
           `;
           return;
